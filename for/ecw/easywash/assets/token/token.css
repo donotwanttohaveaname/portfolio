@@ -57,8 +57,8 @@
 main > .view:first-child{min-height:calc(100svh - 129px)}
 
 /* ───────── the Tokencore look ─────────
-   Neutral black in place of navy, light type, square hairline frames, small mono labels with a blue mark,
-   blue dot fields behind the products. Colour stays in small doses: the mark, the button edge, the dots. */
+   Neutral black in place of navy, light type, square hairline frames,
+   blue dot fields behind the products. Colour stays in small doses: the button edge and the dots. No labels over headlines. */
 .lux{
   --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --bg:#0E0E0F; --paper:#0E0E0F; --card:#151516; --tile:#151516; --night:#0E0E0F;
@@ -81,16 +81,14 @@ main > .view:first-child{min-height:calc(100svh - 129px)}
 .lux .view{border-top:1px solid var(--line)}
 .lux .concept{background:#0A0A0B}
 
-/* a label over each headline */
-.tag{display:flex;align-items:center;gap:10px;margin:0 0 clamp(10px,1.8vh,16px);font:500 16px/1.1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#B4B4BA}
-.tag::before{content:'';flex:none;width:3px;height:13px;background:#5C7CFF}
-.lux .ops h3,.lux .calc-out > span:first-child,.lux .rungs li > span{font:500 16px/1.25 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#B4B4BA}
+/* small names over numbers and steps: plain words in the page's own face, one quiet tone */
+.lux .ops h3,.lux .calc-out > span:first-child,.lux .rungs li > span{font-weight:500;color:var(--muted)}
 
 /* buttons: near-square, a light face with a thin blue edge */
 .lux .btn,.lux .nav .btn-sm{border-radius:6px}
-.lux .btn-main,.lux .btn-inv,.lux .form .btn-main{background:#F2F2F2;color:#0E0E0F;border-color:transparent;box-shadow:0 0 0 1px rgba(169,188,255,.7),0 0 22px -6px rgba(86,122,255,.8)}
-.lux .btn-main:hover,.lux .btn-inv:hover,.lux .form .btn-main:hover{background:#fff;box-shadow:0 0 0 1px #A9BCFF,0 0 26px -4px #567AFF}
-.lux .btn-alt{background:#151516;border:1px solid rgba(169,188,255,.42);box-shadow:0 0 20px -8px rgba(86,122,255,.7)}
+.lux .btn-main,.lux .btn-inv,.lux .form .btn-main{background:#F2F2F2;color:#0E0E0F;border-color:transparent;box-shadow:0 0 0 1px rgba(169,188,255,.7)}
+.lux .btn-main:hover,.lux .btn-inv:hover,.lux .form .btn-main:hover{background:#fff;box-shadow:0 0 0 1px #A9BCFF}
+.lux .btn-alt{background:#151516;border:1px solid rgba(169,188,255,.42)}
 .lux .btn-alt:hover{background:#1C1C1E;border-color:#A9BCFF;color:#fff}
 
 /* the bar */
@@ -149,9 +147,65 @@ main > .view:first-child{min-height:calc(100svh - 129px)}
   .lux .calc-out{border-left:0;border-top:1px solid var(--line)}
 }
 
-/* room for the labels: the two tightest screens give the height back from their pictures; the dot field never widens the page */
-.lux .hero{overflow-x:clip}
-.lux .duo-ph{height:clamp(140px,calc(31vh - 36px),320px)}
-@media(min-width:821px){.lux .lineup{--ph:clamp(230px,calc(100svh - 436px),520px)}}
 /* the plates stay white with dark characters inside the dark invoice card */
 .tpl{color:#0B1437}
+
+/* ───────── inner pages ───────── */
+/* the platform's seven parts as picture cells in one hairline grid */
+.parts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.parts li{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.parts a:not(.btn){display:grid;align-content:start;height:100%;padding:0 0 clamp(12px,2.2vh,20px);transition:background .25s var(--ease)}
+.parts a:not(.btn):hover{background:rgba(255,255,255,.04)}
+.pp{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:clamp(60px,calc(26vh - 108px),190px);margin-bottom:clamp(10px,1.8vh,16px);overflow:hidden;background:#131314;border-bottom:1px solid var(--line)}
+.pp img{max-height:80%;max-width:70%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(0,0,0,.6));transition:transform .6s var(--ease)}
+.pp img.crop{max-width:84%;max-height:none;align-self:flex-end;border-radius:6px 6px 0 0;filter:none}
+.pp img.top{max-height:none;max-width:none;width:46%;align-self:flex-start;margin-top:10%;border-radius:10px;filter:none}
+.pp img.photo{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(.86)}
+.pp:has(.photo)::after{content:'';position:absolute;inset:0;background:#2F5BFF;mix-blend-mode:color;opacity:.9}
+.parts a:hover .pp img{transform:scale(1.05)}
+.parts b{padding:0 clamp(14px,1.4vw,22px);font-size:clamp(18px,2.5vh,22px);letter-spacing:-.02em}
+.parts em{padding:4px clamp(14px,1.4vw,22px) 0;font-style:normal;font-size:16px;line-height:1.4;color:var(--muted)}
+.parts .pc{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden}
+.parts .pc::before{content:'';position:absolute;z-index:-1;inset:-30%;background-image:var(--dots);background-size:12px 12px;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);opacity:.7}
+
+/* one screen for each part: the picture side */
+.lux .shot{border-radius:8px}
+.lux .fvis .ph{border-radius:8px;filter:grayscale(1) contrast(1.06) brightness(.86)}
+.fvis .pho{position:relative;margin:0;width:100%;border-radius:8px;overflow:hidden}
+.fvis .pho::after{content:'';position:absolute;inset:0;background:#2F5BFF;mix-blend-mode:color;opacity:.9;pointer-events:none}
+.fvis .pho img{display:block}
+.feat.dots .fvis{position:relative;isolation:isolate}
+.feat.dots .fvis::before{content:'';position:absolute;z-index:-1;width:min(120%,calc(var(--fh) * 1.25));aspect-ratio:1;background-image:var(--dots);background-size:12px 12px;-webkit-mask:radial-gradient(closest-side,#000 25%,rgba(0,0,0,.5) 60%,transparent 100%);mask:radial-gradient(closest-side,#000 25%,rgba(0,0,0,.5) 60%,transparent 100%)}
+.fvis .rd.cam{height:auto;width:min(64%,calc(var(--fh) * .78))}
+.fvis .tinv{width:min(520px,92%);padding:clamp(22px,4vh,38px) clamp(22px,2.4vw,38px)}
+.fvis .tinv .tpl{height:44px;font-size:20px}
+.fvis .tinv .tpl::before{width:12px}
+.fvis .tinv .tpl span{padding:0 12px 0 9px}
+.fvis .ttot{font-size:clamp(22px,3vh,30px)}
+.lux .pts li{font-weight:400}
+.lux .nav .menu > a[aria-current]{color:#fff}
+@media(max-width:820px){
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pp{height:96px}
+  .parts .pc{min-height:120px}
+}
+
+/* an inner page's first screen sits under the bar, so it needs no room for it; dot fields never widen a page */
+.lux main > .view:first-child:not(.hero){padding-top:clamp(16px,3vh,36px)}
+.lux .view{overflow-x:clip}
+/* an inner page opens at its very top, with the label and headline clear of the bar */
+.lux main > .view:first-child:not(.hero){scroll-snap-align:none}
+/* all inner pages: photos in the one blue tone (their own colours under the pointer), logos in one tone, long headlines sized for the narrow column */
+.lux .fvis .ph,.lux .story figure img{filter:grayscale(1) sepia(1) hue-rotate(188deg) saturate(3.6) brightness(.82) contrast(1.05);transition:filter .6s var(--ease)}
+.lux .fvis .ph:hover,.lux .story figure img:hover{filter:none}
+.lux .story figure,.lux .story figure img{border-radius:8px}
+.lux #operators img{filter:grayscale(1) invert(1);opacity:.8;transition:opacity .35s var(--ease)}
+.lux #operators img[src$="pesukunkku.png"]{filter:grayscale(1)}
+.lux #operators li:hover img{opacity:1}
+.lux .feat.wide h1{font-size:clamp(30px,min(3.5vw,6vh),52px)}
+.lux .dd-p,.lux .mm-p{border-radius:10px}
+.lux .im,.lux .im img{border-radius:6px}
+.lux .m4{gap:12px}
+.lux .m4 a > span:last-child{padding-right:8px}
+.lux .im img{filter:grayscale(1) sepia(1) hue-rotate(188deg) saturate(3.6) brightness(.82) contrast(1.05)}
+.lux .m4 a:hover .im img{filter:none}
