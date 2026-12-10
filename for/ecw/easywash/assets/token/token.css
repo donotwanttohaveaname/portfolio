@@ -55,3 +55,103 @@
 
 /* the strip, the bar and the first screen together are exactly one screen */
 main > .view:first-child{min-height:calc(100svh - 129px)}
+
+/* ───────── the Tokencore look ─────────
+   Neutral black in place of navy, light type, square hairline frames, small mono labels with a blue mark,
+   blue dot fields behind the products. Colour stays in small doses: the mark, the button edge, the dots. */
+.lux{
+  --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bg:#0E0E0F; --paper:#0E0E0F; --card:#151516; --tile:#151516; --night:#0E0E0F;
+  --ink:#F2F2F2; --muted:#A1A1A6; --line:rgba(255,255,255,.1); --cell:rgba(255,255,255,.2);
+  --blue-t:#A9BCFF; --blue-050:rgba(62,98,221,.14); --navbg:rgba(14,14,15,.84); --shadow:rgba(0,0,0,.9);
+  --dots:radial-gradient(circle,#5C7CFF 1.25px,rgba(92,124,255,0) 1.9px);
+}
+
+/* type: one light weight for everything large, medium for names */
+.lux b,.lux strong,.lux h3,.lux .field label,.lux .cmp td:first-child,.lux .cmp thead th,.lux .faq summary,.lux .btn,.lux .chip,.lux .cal button,.lux .lg-w{font-weight:500}
+.lux h1,.lux h2,.lux .say,.lux .say b,.lux .duo-ph b,.lux .calc-out .n,.lux .ops .n,.lux .tl-n b{font-weight:400}
+.lux h1,.lux h2,.lux .say{letter-spacing:-.03em}
+.lux .say{color:#8A8A90}
+.lux .say b,.lux .ops .n{color:var(--ink)}
+
+/* the frame: two guide lines down the page and a hairline over every screen */
+.lux::before,.lux::after{content:'';position:fixed;top:0;bottom:0;z-index:40;width:1px;background:var(--line);pointer-events:none}
+.lux::before{left:max(8px,calc(50% - 652px))}
+.lux::after{right:max(8px,calc(50% - 652px))}
+.lux .view{border-top:1px solid var(--line)}
+.lux .concept{background:#0A0A0B}
+
+/* a label over each headline */
+.tag{display:flex;align-items:center;gap:10px;margin:0 0 clamp(10px,1.8vh,16px);font:500 16px/1.1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#B4B4BA}
+.tag::before{content:'';flex:none;width:3px;height:13px;background:#5C7CFF}
+.lux .ops h3,.lux .calc-out > span:first-child,.lux .rungs li > span{font:500 16px/1.25 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#B4B4BA}
+
+/* buttons: near-square, a light face with a thin blue edge */
+.lux .btn,.lux .nav .btn-sm{border-radius:6px}
+.lux .btn-main,.lux .btn-inv,.lux .form .btn-main{background:#F2F2F2;color:#0E0E0F;border-color:transparent;box-shadow:0 0 0 1px rgba(169,188,255,.7),0 0 22px -6px rgba(86,122,255,.8)}
+.lux .btn-main:hover,.lux .btn-inv:hover,.lux .form .btn-main:hover{background:#fff;box-shadow:0 0 0 1px #A9BCFF,0 0 26px -4px #567AFF}
+.lux .btn-alt{background:#151516;border:1px solid rgba(169,188,255,.42);box-shadow:0 0 20px -8px rgba(86,122,255,.7)}
+.lux .btn-alt:hover{background:#1C1C1E;border-color:#A9BCFF;color:#fff}
+
+/* the bar */
+.lux .nav .wrap{border-radius:10px}
+.lux .nav .menu > a{border-radius:6px;font-weight:400;color:#C9C9CE}
+.lux .nav .menu > a:hover{color:#fff;background:rgba(255,255,255,.06)}
+
+/* blue dot fields: behind the products, in the result panel, behind the form */
+.trio{isolation:isolate}
+.trio::before{content:'';position:absolute;z-index:-1;inset:-12% -10% -10% -2%;background-image:var(--dots);background-size:12px 12px;-webkit-mask:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%);mask:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%)}
+.anim .trio::before{animation:tw 6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.55}}
+
+/* numbers screen: the four facts as cells */
+.lux .facts div + div{padding-left:22px;border-left:1px solid var(--line)}
+
+/* pictures: square corners, one blue tone; the site photos show their own colours under the pointer */
+.lux .duo-ph,.lux .sites figure,.lux .dwin,.lux .ac,.lux .calc,.lux .call{border-radius:8px}
+.lux .cap-row i{border-radius:1px}
+.lux .ez .duo-ph .bg,.lux .sites img{filter:grayscale(1) contrast(1.06) brightness(.86)}
+.lux .ez .duo-ph::after,.lux .sites figure::after{content:'';position:absolute;inset:0;z-index:1;background:#2F5BFF;mix-blend-mode:color;opacity:.9;pointer-events:none;transition:opacity .6s var(--ease)}
+.lux .duo-ph figcaption,.lux .sites figcaption{z-index:2}
+.lux .duo-ph .bz{z-index:3}
+.lux .sites img{transition:filter .6s var(--ease),transform 1.4s var(--ease)}
+.lux .sites figure:hover::after{opacity:0}
+.lux .sites figure:hover img{filter:none}
+.lux .ac{border:1px solid var(--line)}
+
+/* fleet card and calculator result: dark panels, no flat blue */
+.tinv{background:#1C1C1E;color:var(--ink);border:1px solid rgba(255,255,255,.12);border-radius:8px;box-shadow:0 34px 60px -34px #000}
+.tst em{color:var(--muted)}
+.ttot{border-top-color:rgba(255,255,255,.12)}
+.lux .calc-out{position:relative;isolation:isolate;overflow:hidden;background:none;border-left:1px solid var(--line)}
+.lux .calc-out::before{content:'';position:absolute;z-index:-1;right:-22%;bottom:-46%;width:92%;aspect-ratio:1;background-image:var(--dots);background-size:11px 11px;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);opacity:.6}
+
+/* compare: the EasyWash column is outlined, not filled */
+.lux .cmp.ezf thead th:nth-child(2){background:none;color:var(--ink);border:1px solid rgba(169,188,255,.55);border-bottom:0;border-radius:0}
+.lux .cmp.ezf td:nth-child(2){background:rgba(62,98,221,.1);border-left:1px solid rgba(169,188,255,.55);border-right:1px solid rgba(169,188,255,.55)}
+.lux .cmp.ezf tr:last-child td:nth-child(2){border-bottom:1px solid rgba(169,188,255,.55);border-radius:0}
+
+/* the call: a dark form on the same black, with a dot field behind it */
+.lux .end{position:relative;isolation:isolate;overflow:hidden}
+.lux .end::before{content:'';position:absolute;z-index:-1;right:-6%;top:-10%;width:min(760px,60%);aspect-ratio:1;background-image:var(--dots);background-size:11px 11px;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);opacity:.5}
+.lux .form{--ink:#F2F2F2;--muted:#A1A1A6;--line:rgba(255,255,255,.14);--blue-050:rgba(62,98,221,.16);background:var(--card);color:var(--ink);border:1px solid rgba(255,255,255,.12);border-radius:10px}
+.lux .form .prog i.on{background:var(--ink)}
+.lux .chip,.lux .cal button{background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.lux .chip:hover,.lux .cal button:hover{border-color:#A9BCFF;background:var(--blue-050)}
+.lux .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#0E0E0F}
+.lux .fstep input{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.lux .fstep input:focus{border-color:#A9BCFF}
+.lux .fstep .back{color:var(--blue-t)}
+
+@media(max-width:820px){
+  .lux::before,.lux::after{display:none}
+  .lux .facts div + div{padding-left:0;border-left:0}
+  .lux .calc-out{border-left:0;border-top:1px solid var(--line)}
+}
+
+/* room for the labels: the two tightest screens give the height back from their pictures; the dot field never widens the page */
+.lux .hero{overflow-x:clip}
+.lux .duo-ph{height:clamp(140px,calc(31vh - 36px),320px)}
+@media(min-width:821px){.lux .lineup{--ph:clamp(230px,calc(100svh - 436px),520px)}}
+/* the plates stay white with dark characters inside the dark invoice card */
+.tpl{color:#0B1437}
