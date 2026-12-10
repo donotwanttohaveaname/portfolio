@@ -1,139 +1,57 @@
-/* EasyWash for business, home page, Token version. The same page as the Apple version, at night:
-   near-black navy, hairlines, soft blue light behind the products, Schibsted Grotesk at weight 500.
-   Loaded after apple.css. It only changes what the dark look needs, so layout fixes made there arrive here too. */
+/* EasyWash for business, home page, Token version. This is the dark December page (ew.css + dec.css, copied as saved),
+   and this file holds only what changed since: four links in the bar, logos in one tone, the fleet invoice card,
+   times that can be picked in the call form. Loaded last. */
 
-:root{
-  --ink:#F3F5FC; --grey:#A7B0CC; --line:rgba(255,255,255,.13); --bg:#070B1C; --bg2:#0A1026;
-  --card:linear-gradient(180deg,#121A3A,#0D1430); --night:#0A1030; --blue-l:#9DB1FF;
-  --font:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-}
-html{color-scheme:dark;scrollbar-color:#5A6386 transparent}
-body{letter-spacing:-.006em}
-h1,h2{font-weight:500;letter-spacing:-.035em}
-h1 em{font-style:normal;color:var(--blue-l);white-space:nowrap}
-:focus-visible{outline-color:var(--blue-l)}
-.skip{background:#fff;color:var(--night)}
-.stats dt,.ops .fig,.out .n,.fact b,.who b{font-weight:500}
-/* this typeface spaces commas as wide as figures when figures are tabular, so the big numbers use its normal figures */
-.stats dt,.ops .fig,.out .n{font-variant-numeric:normal}
-/* a short lit stretch at the start of each hairline */
-.stats > div,.ops article{position:relative}
-.stats > div::before,.ops article::before{content:'';position:absolute;left:0;top:-1px;width:44px;height:1px;background:var(--blue-l)}
-
-/* screens */
-.view + .view{border-top:1px solid rgba(255,255,255,.06)}
-.view.dark{background:radial-gradient(70% 55% at 50% 0%,rgba(62,98,221,.2),rgba(62,98,221,0) 70%),#04071A;color:var(--ink);--grey:#A7B0CC;--line:rgba(255,255,255,.13)}
-
-/* actions: the main one is a light pill, the second a hairline one */
-.pill{background:var(--ink);color:var(--night);font-weight:600}
-.pill:hover{background:#fff}
-.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:980px;border:1px solid rgba(255,255,255,.3);font-size:17px;white-space:nowrap;transition:background .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
-.ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
-.ghost:active{transform:scale(.97)}
-.more{color:var(--blue-l)}
-
-/* navigation: one floating bar of dark glass */
-.nav{top:8px;height:48px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
-.nav .wrap{padding:0 6px 0 18px;border-radius:980px;border:1px solid var(--line);background:rgba(10,16,38,.74);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px)}
-.nav ul a{color:#C6CDE6}
-.nav ul a:hover{color:#fff}
-.menu div{background:#0F1632;box-shadow:0 30px 60px -24px rgba(0,0,0,.9),0 0 0 1px var(--line)}
-.menu div a:hover{background:rgba(255,255,255,.07)}
-
-/* ── 1. start: the promise on the left, the products lit on the right ── */
-.hero{justify-content:center;padding-top:calc(var(--nav) + clamp(16px,3.6svh,44px));background:radial-gradient(58% 70% at 80% 40%,rgba(62,98,221,.17),rgba(62,98,221,0) 70%)}
-.hero-g{flex:1;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:center;gap:clamp(20px,4vw,64px)}
-.hero h1{font-size:clamp(40px,min(5.7vw,9.6svh),90px);line-height:1.02;max-width:8.4em}
-.hero .sub{max-width:20em}
-.hero .cta{justify-content:flex-start;gap:10px}
-.family{flex:none;height:clamp(250px,56svh,580px);min-height:0;margin:0}
-.family::before{content:'';position:absolute;inset:2% -4% 6%;border-radius:50%;background:radial-gradient(closest-side,rgba(62,98,221,.4),rgba(62,98,221,0))}
-.js .family::before{animation:breathe 9s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.55;transform:scale(1.07)}}
-.family::after{height:22px;background:radial-gradient(closest-side,rgba(157,177,255,.26),rgba(157,177,255,0))}
-.family .term{filter:drop-shadow(0 30px 34px rgba(0,0,0,.6))}
-.phone{box-shadow:0 0 0 1px #5A6386 inset,0 40px 70px -30px rgba(0,0,0,.9)}
+/* the bar: four links between the logo and the button */
+.nav .menu{margin-inline:auto}
+.nav .nav-r{margin-left:0}
+.nav .menu > a{color:#D5DCF3}
+.nav .menu > a:hover{color:#fff}
+@media(max-width:940px){.nav .nav-r{margin-left:auto}}
 
 /* logos: one tone on the dark page, their own colours on a white chip under the pointer */
-.logos li{border-radius:4px;transition:background .35s var(--ease),box-shadow .35s var(--ease)}
-.logos img{filter:grayscale(1) invert(1);opacity:.74}
-.logos img.wht{filter:grayscale(1)}
-.logos li:hover{background:#fff;box-shadow:0 0 0 9px #fff}
-.logos li:hover img{filter:none;opacity:1}
-.logos li:hover img.wht{filter:invert(1)}
-.logos .t{color:rgba(243,245,252,.74)}
-.logos .t:hover{color:var(--night)}
+.logoband{background:none;color:var(--ink);border-top:1px solid var(--line)}
+.lg-m li{border-radius:4px;transition:background .35s var(--ease),box-shadow .35s var(--ease)}
+.lg-m img{filter:grayscale(1) invert(1);opacity:.76;transition:filter .35s var(--ease),opacity .35s var(--ease)}
+.lg-m img[src$="pesukunkku.png"]{filter:grayscale(1)}
+.lg-m li:hover{background:#fff;box-shadow:0 0 0 9px #fff}
+.lg-m li:hover img{filter:none;opacity:1}
+.lg-m li:hover img[src$="pesukunkku.png"]{filter:invert(1)}
+.lg-w{color:rgba(243,245,252,.76);transition:color .35s var(--ease)}
+.lg-m li.lg-w:hover{color:#0B1437}
 
-/* ── 3. the plate: a blue light under the camera, and one pass of the reader across the plate ── */
-.cam::before{background:radial-gradient(closest-side,rgba(62,98,221,.36),rgba(62,98,221,0))}
-.run i{border-color:#6B7599}
-.run .plate{position:relative}
-.run .plate::after{content:'';position:absolute;top:0;bottom:0;left:-22%;width:20%;background:linear-gradient(90deg,rgba(62,98,221,0),rgba(62,98,221,.6),rgba(62,98,221,0));opacity:0}
-.js .run.on .plate::after{animation:scan 1.2s var(--ease) .15s 1}
-@keyframes scan{from{left:-22%;opacity:1}to{left:104%;opacity:1}}
+/* fleet accounts: three plates, one invoice */
+.ac-v.fleet{display:grid;place-items:center}
+.tinv{width:min(440px,80%);padding:clamp(18px,3.2vh,30px) clamp(18px,2vw,30px);border-radius:20px;background:#F3F5FC;color:#0B1437;box-shadow:0 34px 60px -34px rgba(2,4,14,.9)}
+.tst{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.tpl{display:inline-flex;align-items:stretch;height:36px;border-radius:7px;overflow:hidden;background:#fff;box-shadow:0 0 0 1.5px #0B1437;font:600 16px/1 var(--mono);letter-spacing:.04em;white-space:nowrap}
+.tpl::before{content:'';width:9px;background:#2447C9}
+.tpl span{display:grid;place-items:center;padding:0 9px 0 7px}
+.tst em{margin-left:auto;font-style:normal;font-size:18px;color:#55607C;white-space:nowrap}
+.ttot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:clamp(12px,2.2vh,18px);padding-top:clamp(10px,2vh,16px);border-top:1px solid #DBE1F0;font-size:clamp(20px,2.6vh,26px);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 
-/* ── 4. the gap: twenty blocks, one for every thousand washes ── */
-.bar{height:clamp(20px,3.6svh,30px);margin-right:-5px;border-radius:0;background:rgba(255,255,255,.1);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 5px),transparent calc(5% - 5px) 5%);mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 5px),transparent calc(5% - 5px) 5%)}
-.bar i{border-radius:0}
-.ends span:last-child,.vs thead th + th{color:var(--blue-l)}
+/* the call form: times are buttons, and the last state says what was picked */
+.cal button{min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:inherit;font:inherit;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .15s,background .15s}
+.cal button:hover{border-color:var(--blue);background:var(--blue-050)}
+.fdone{display:grid;gap:10px;align-content:center;min-height:200px}
+.fdone[hidden]{display:none}
+.fdone i{position:relative;width:44px;height:44px;border-radius:50%;background:#30D158}
+.fdone i svg{position:absolute;inset:11px;width:22px;height:22px;fill:none;stroke:#04130A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fdone h3{margin:0}
+.fdone p{font-size:16px;color:var(--muted)}
 
-/* ── 5. the parts ── */
-.tile{background:var(--card);border:1px solid var(--line)}
-.tile.k{background:radial-gradient(110% 80% at 50% 108%,rgba(62,98,221,.5),rgba(62,98,221,0) 70%),#070B1C}
-.tile.k p{color:var(--grey)}
-.tile .pic.mid img{filter:drop-shadow(0 20px 22px rgba(0,0,0,.55))}
-.tile .pic.shot img{box-shadow:0 20px 44px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1)}
-.note,.inv{background:#F3F5FC;color:#0B1437;box-shadow:0 16px 34px -18px rgba(0,0,0,.8)}
-.note span,.stack em{color:#55607C}
-.tot{border-top-color:#DBE1F0}
-.plate.sm,.plate.lt{box-shadow:0 0 0 1.5px #0B1437}
-.names span{color:var(--grey)}
-/* a soft light follows the pointer across a tile */
-.tile::after,.step .pic::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s var(--ease);background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(157,177,255,.15),rgba(157,177,255,0) 70%)}
-.tile:hover::after,.step .pic:hover::after{opacity:1}
-
-.pills button[aria-pressed="true"],.opts button[aria-pressed="true"]{color:var(--night)}
-
-/* ── 6. a visit ── */
-.step .pic{background:var(--card);border:1px solid var(--line)}
-.step .eye{filter:drop-shadow(0 22px 22px rgba(0,0,0,.6))}
-.step .bill i svg,.done i svg{stroke:#04130A}
-.step .bill i.next{border-color:#6B7599}
-.step .n,.roll .n{font-family:var(--mono);font-size:16px}
-
-/* ── 7 and 8. the app and the dashboard ── */
-.line p{color:var(--grey)}
-.win{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 50px 110px -50px rgba(62,98,221,.7)}
-
-/* ── 9 to 12 ── */
-.who a:hover b{color:var(--blue-l)}
-.who svg{stroke:var(--blue-l)}
-.out{background:var(--card);border:1px solid var(--line)}
-input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(--blue-l),var(--blue-l)) 0 / var(--f,50%) 100% no-repeat,rgba(255,255,255,.16)}
-input[type=range]::-moz-range-track{background:rgba(255,255,255,.16)}
-input[type=range]::-moz-range-progress{background:var(--blue-l)}
-.roll li{border-top-color:rgba(255,255,255,.45)}
-
-/* ── 13. compare: the EasyWash column is the lit one ── */
-.cmp-w::before{background:linear-gradient(180deg,#18224F,#101838);box-shadow:0 0 0 1px rgba(157,177,255,.4),0 40px 90px -40px rgba(62,98,221,.7)}
-.cmp td.us{border-top-color:rgba(255,255,255,.12);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%239DB1FF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9.6 7 13.5 15 5'/%3E%3C/svg%3E")}
-
-/* ── 14 and 15 ── */
-.qa summary:hover{color:var(--blue-l)}
-.gets svg{stroke:var(--blue-l)}
-.form{background:var(--card);border:1px solid var(--line)}
-.rows input{background:rgba(255,255,255,.05)}
-.rows input:hover{border-color:rgba(255,255,255,.4)}
-.rows input:focus-visible{border-color:var(--blue-l);box-shadow:0 0 0 4px rgba(157,177,255,.22)}
-.rows input::placeholder{color:#8E98B8}
-.rows .err{color:#FFB4AB}
-.back{color:var(--blue-l)}
-
-.ft{background:#04071A}
-
-@media(max-width:820px){
-  .hero-g{grid-template-columns:minmax(0,1fr);align-content:start}
-  .hero h1{max-width:none}
-  .family{height:300px}
-  .bar{margin-right:0}
+/* fit on smaller laptops: the comparison table on narrower screens, the form's second step on short ones */
+@media(max-width:1340px) and (min-width:821px){
+  .cmp{font-size:clamp(16px,2.1vh,18px)}
+  .cmp th,.cmp td{padding-top:clamp(6px,1.5vh,14px);padding-bottom:clamp(6px,1.5vh,14px)}
 }
+@media(max-height:700px) and (min-width:821px){
+  .end .form{padding:18px 26px}
+  .fstep h3{margin-bottom:8px}
+  .fstep label{margin-top:5px}
+  .fstep input{padding:8px 12px}
+  .fstep .btn{margin-top:10px}
+}
+
+/* the strip, the bar and the first screen together are exactly one screen */
+main > .view:first-child{min-height:calc(100svh - 129px)}
