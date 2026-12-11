@@ -235,3 +235,16 @@ main > .view:first-child{min-height:calc(100svh - 129px)}
 .cts a:hover{color:var(--blue-t)}
 @media(max-width:940px){.lang{display:none}}
 @media(max-width:820px){.cts{grid-template-columns:minmax(0,1fr)}.cts li{min-height:0}}
+
+/* ───────── footer: brand, three link columns, contact, one legal line ───────── */
+.lux .foot{padding:clamp(28px,5vh,56px) 0 clamp(16px,3vh,28px);font-size:16px;color:var(--muted)}
+.lux .foot .ftg{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:24px clamp(20px,3vw,48px);align-items:start;justify-content:normal}
+.foot .fb img{height:30px;width:auto}
+.foot .fb p{margin-top:12px;max-width:22em;line-height:1.4}
+.lux .foot h2{margin-bottom:6px;font-size:16px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--ink);max-width:none}
+.foot nav,.foot address{display:grid;justify-content:start;gap:0;font-style:normal}
+.foot nav a,.foot address a{display:inline-flex;align-items:center;min-height:34px;color:var(--muted)}
+.foot nav a:hover,.foot address a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot address span{padding:5px 0;line-height:1.45}
+.foot .fc{grid-column:1 / -1;margin-top:clamp(4px,1.4vh,14px);padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:820px){.lux .foot .ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .fb{grid-column:1 / -1}}
