@@ -126,3 +126,16 @@
     });
   }
 })();
+
+/* language picker: the other languages are not built, so it says so */
+(function(){
+  var bs = document.querySelectorAll("[data-lang]");
+  for (var i = 0; i < bs.length; i++) bs[i].addEventListener("click", function(){
+    var m = this.parentNode.querySelector(".lang-m");
+    if (m) { m.textContent = "This page would be in " + this.dataset.lang + ". That version is not built yet."; m.hidden = false; }
+  });
+  document.addEventListener("click", function(e){
+    var open = document.querySelectorAll("details.lang[open],details.sub[open]");
+    for (var k = 0; k < open.length; k++) if (!open[k].contains(e.target)) open[k].open = false;
+  });
+})();
