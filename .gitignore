@@ -1,0 +1,11 @@
+# HubSpot CMS credentials (never commit)
+hubspot-cms/.env
+hubspot.config.yml
+.env*
+
+# Mac clutter
+.DS_Store
+
+# Working notes, never public
+**/.impeccable/
+**/PRODUCT.md
