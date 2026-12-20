@@ -19,4 +19,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://awesomemarketer.fi/sitemap.xml
+Sitemap: https://fractionalb2bsaasmarketing.com/sitemap.xml

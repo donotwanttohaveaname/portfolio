@@ -496,7 +496,7 @@ def build_pitch():
     head = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>" + desc, head)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', r"\g<1>" + title, head)
     head = re.sub(r'(<meta property="og:description" content=")[^"]*', r"\g<1>" + desc, head)
-    head = re.sub(r'(<meta property="og:image" content=")[^"]*', r"\g<1>https://awesomemarketer.fi/for/ecw/easywash/assets/shot-a.webp", head)
+    head = re.sub(r'(<meta property="og:image" content=")[^"]*', r"\g<1>https://fractionalb2bsaasmarketing.com/for/ecw/easywash/assets/shot-a.webp", head)
     body = (SRC / "pitch.html").read_text(encoding="utf-8").replace("%%VERSION%%", VERSION)
     html = head + "\n" + (SRC / "pitch.css").read_text(encoding="utf-8") + "\n</head>\n" + body + "\n" + script + "\n</body>\n</html>\n"
     assert "\u2014" not in body, "em dash in pitch"
