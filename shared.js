@@ -103,4 +103,23 @@
       btn.disabled = false; btn.textContent = 'send it to anna';
     }
   });
+  const top = $('.top'), minis = $('.top .minis');
+  if (top && minis && !$('#mnav')) {
+    const links = $$('a.mini', minis).map(a => a.outerHTML.replace('class="mini"', 'class="mini mm"')).join('');
+    const extra = $$('.top-end a.abt').map(a => '<a class="mm-page" href="' + a.getAttribute('href') + '">' + (a.textContent.trim() === 'about' ? 'about anna' : a.textContent.trim()) + '</a>').join('');
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'menu-btn';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mnav');
+    btn.innerHTML = '<span class="mb-lines" aria-hidden="true"><i></i><i></i></span><span class="mb-word">menu</span>';
+    $('.top-end').appendChild(btn);
+    top.insertAdjacentHTML('beforeend', '<nav class="mnav" id="mnav" aria-label="Menu" hidden><div class="mm-six">' + links + '</div><div class="mm-pages">' + extra + '</div></nav>');
+    const nav = $('#mnav'), word = $('.mb-word', btn);
+    const open = on => { nav.hidden = !on; btn.setAttribute('aria-expanded', String(on)); word.textContent = on ? 'close' : 'menu'; };
+    btn.addEventListener('click', () => open(nav.hidden));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !nav.hidden) { open(false); btn.focus(); } });
+    document.addEventListener('click', e => { if (!nav.hidden && !e.target.closest('.top')) open(false); });
+    addEventListener('resize', () => { if (innerWidth > 900 && !nav.hidden) open(false); });
+    addEventListener('hashchange', () => open(false));
+  }
 })();

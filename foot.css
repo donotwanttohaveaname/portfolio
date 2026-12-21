@@ -64,3 +64,32 @@
 .logos .lg{cursor:default;pointer-events:none}
 .logos .lg>img,.logos .lg:hover>img{filter:grayscale(1);opacity:.6;transform:none}
 @media (min-width:901px){body[data-view=home] .minis{display:flex}}
+.menu-btn,.mnav{display:none}
+@media (max-width:900px){
+  .top{padding:0 16px}
+  .top-end{gap:8px}
+  .top-end .abt{display:none!important}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);font:700 14.5px/1 var(--display);letter-spacing:-.02em;cursor:pointer}
+  .menu-btn[aria-expanded=true]{background:var(--ink);color:var(--white)}
+  .mb-lines{display:grid;gap:4px;width:14px}
+  .mb-lines i{display:block;height:2.5px;border-radius:2px;background:currentColor}
+  .menu-btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+  .mnav:not([hidden]){display:grid;gap:14px;position:absolute;left:0;right:0;top:100%;max-height:calc(100svh - var(--top));overflow:auto;background:var(--white);border-bottom:2.5px solid var(--ink);padding:10px 16px 20px;box-shadow:0 18px 30px -18px rgba(10,10,10,.25)}
+  .mm-six{display:grid;gap:4px}
+  .mnav .mini.mm{display:flex;min-height:48px;padding:0 14px 0 12px;gap:10px;font-size:17px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;border-radius:16px}
+  .mnav .mini.mm i{width:14px;height:18px}
+  .mm-pages{display:flex;flex-wrap:wrap;gap:6px 22px;border-top:2px solid var(--ink);padding:14px 2px 0}
+  .mm-page{display:inline-flex;align-items:center;min-height:44px;font:800 17px/1 var(--display);letter-spacing:-.025em;color:var(--ink);text-decoration:none;border-bottom:2.5px solid transparent}
+  .mm-page:hover,.mm-page:focus-visible{border-bottom-color:var(--ink);outline:none}
+}
+@media (max-width:480px){
+  .top .name{white-space:nowrap;font-size:17px;padding-right:6px}
+  .top .pill.ghost{padding-left:13px;padding-right:13px}
+  .menu-btn{padding:0 12px 0 11px}
+}
+@media (max-width:359px){
+  .top{padding:0 12px}
+  .top .name{font-size:16px}
+  .mb-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .menu-btn{padding:0 12px}
+}
