@@ -25,16 +25,6 @@ if (loop) {
   door.addEventListener('focusin', start);
   door.addEventListener('focusout', stop);
 }
-document.querySelectorAll('.lg').forEach(lg => {
-  const pop = lg.querySelector('.pop');
-  const fit = () => {
-    pop.style.setProperty('--up', '0px');
-    const over = pop.getBoundingClientRect().bottom - (innerHeight - 10);
-    if (over > 0 && innerWidth > 900 && !document.body.classList.contains('mid')) pop.style.setProperty('--up', -over + 'px');
-  };
-  lg.addEventListener('pointerenter', fit);
-  lg.addEventListener('focusin', fit);
-});
 const brand = document.getElementById('brand');
 const propEl = document.querySelector('.prop');
 const logosEl = document.querySelector('.logos');
@@ -66,11 +56,6 @@ function hideBrandSoon(ms) {
   clearTimeout(showT); clearTimeout(hideT);
   hideT = setTimeout(() => { brand.classList.remove('on'); if (curLg) curLg.classList.remove('cur'); curLg = null; }, ms);
 }
-document.querySelectorAll('.lg').forEach(lg => {
-  lg.addEventListener('pointerenter', () => { if (!document.body.classList.contains('mid')) return; clearTimeout(hideT); clearTimeout(showT); showT = setTimeout(() => showBrand(lg), curLg ? 130 : 0); });
-  lg.addEventListener('pointerleave', () => clearTimeout(showT));
-  lg.addEventListener('focus', () => { if (document.body.classList.contains('mid')) showBrand(lg); });
-});
 document.querySelectorAll('.door').forEach(door => {
   door.addEventListener('pointerenter', () => { if (!document.body.classList.contains('mid')) return; clearTimeout(showT); showBrand(door); });
   door.addEventListener('pointerleave', () => clearTimeout(showT));
