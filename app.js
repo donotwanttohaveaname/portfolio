@@ -56,6 +56,14 @@ function hideBrandSoon(ms) {
   clearTimeout(showT); clearTimeout(hideT);
   hideT = setTimeout(() => { brand.classList.remove('on'); if (curLg) curLg.classList.remove('cur'); curLg = null; }, ms);
 }
+document.querySelectorAll('.top .minis .mini').forEach(a => {
+  const door = document.querySelector('.door[data-door="' + (a.getAttribute('href') || '').split('#')[1] + '"]');
+  if (!door) return;
+  const onHome = () => document.body.dataset.view === 'home' && document.body.classList.contains('mid');
+  a.addEventListener('pointerenter', () => { if (!onHome()) return; clearTimeout(showT); showBrand(door); });
+  a.addEventListener('pointerleave', () => clearTimeout(showT));
+  a.addEventListener('focus', () => { if (onHome()) showBrand(door); });
+});
 document.querySelectorAll('.door').forEach(door => {
   door.addEventListener('pointerenter', () => { if (!document.body.classList.contains('mid')) return; clearTimeout(showT); showBrand(door); });
   door.addEventListener('pointerleave', () => clearTimeout(showT));
