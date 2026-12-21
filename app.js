@@ -30,7 +30,7 @@ document.querySelectorAll('.lg').forEach(lg => {
   const fit = () => {
     pop.style.setProperty('--up', '0px');
     const over = pop.getBoundingClientRect().bottom - (innerHeight - 10);
-    if (over > 0 && innerWidth > 760 && !document.body.classList.contains('mid')) pop.style.setProperty('--up', -over + 'px');
+    if (over > 0 && innerWidth > 900 && !document.body.classList.contains('mid')) pop.style.setProperty('--up', -over + 'px');
   };
   lg.addEventListener('pointerenter', fit);
   lg.addEventListener('focusin', fit);
@@ -42,7 +42,7 @@ let showT = 0, hideT = 0, curLg = null;
 function placeBrand() {
   const a = propEl.getBoundingClientRect(), b = logosEl.getBoundingClientRect();
   const half = Math.min(innerWidth / 2 - (a.right + 20), (b.left - 20) - innerWidth / 2);
-  const mid = innerWidth > 760 && half * 2 >= 330;
+  const mid = innerWidth > 900 && half * 2 >= 330;
   document.body.classList.toggle('mid', mid);
   if (!mid) { brand.classList.remove('on'); return; }
   const w = Math.min(460, Math.floor(half * 2));

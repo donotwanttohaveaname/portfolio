@@ -157,7 +157,7 @@ body.mid .door .pop{display:none}
 .lg{height:38px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .six{display:none}
-@media (max-width:760px){
+@media (max-width:900px){
   body{overflow:auto}
   .six{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 18px}
   .six a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:52px;padding:8px 12px 9px;border-radius:16px;background:var(--hue);color:var(--ink);font:800 15.5px/1.1 var(--display);letter-spacing:-.025em;text-decoration:none}

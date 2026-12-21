@@ -68,7 +68,7 @@
 .mcard.built ul{margin:0;padding:0 0 0 17px;display:grid;gap:7px;font-size:13.5px;line-height:1.45}
 .tile.lesson{padding:16px}
 .tile.lesson h3{font-size:17px;line-height:1.1;margin:0 0 2px}
-@media (max-width:760px){
+@media (max-width:900px){
   .casepage .sec.first .win,.casepage .case{grid-template-columns:minmax(0,1fr)}
   .casepage h1{font-size:28px}
   .trio .proof{grid-template-columns:minmax(0,1fr)}
@@ -127,7 +127,7 @@
 .mcard.built ul{list-style:none;padding:0;gap:8px;font-size:14px}
 .mcard.built li{background:var(--white);border-radius:12px;padding:9px 12px}
 .mcard.built li b{font:800 16px/1 var(--display);letter-spacing:-.02em}
-@media (max-width:760px){
+@media (max-width:900px){
   .casepage h1{font-size:30px}
   .rail{justify-content:flex-start;padding:0 20px 6px}
   .rail a{display:none}
@@ -177,7 +177,7 @@
 .ceo blockquote{margin:0 0 8px;font:700 16.5px/1.4 var(--display);letter-spacing:-.015em}
 .ceo figcaption{font-size:13.5px}
 .ceo figcaption b{font:800 14.5px/1 var(--display)}
-@media (max-width:760px){
+@media (max-width:900px){
   .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .proofrow.even{grid-template-columns:minmax(0,1fr)}
   .cmp-row{grid-template-columns:minmax(0,1fr) 54px}

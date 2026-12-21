@@ -19,7 +19,7 @@
 .foot-end .ver{margin:0;white-space:normal}
 .bar{display:none!important}
 .top{z-index:40} 
-@media (min-width:761px){
+@media (min-width:901px){
   body[data-view=home]{overflow:auto}
   body[data-view=home] .stage{position:relative;inset:auto;margin:var(--top) 0 var(--bar);height:calc(100vh - var(--top) - var(--bar))}
   body[data-view=home] .foot{zoom:1;padding-left:44px;padding-right:44px}
@@ -28,8 +28,36 @@
 .barlinks{display:flex;gap:16px;margin:0}
 .barlinks a{font:600 12.5px/1 var(--body);color:var(--ink);text-decoration:none;border-bottom:1.5px solid transparent;padding:2px 0}
 .barlinks a:hover{border-bottom-color:var(--ink)}
-@media (max-width:760px){
+@media (max-width:900px){
   .foot{padding:26px 20px 16px}
   .foot-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 20px}
   .foot-me{grid-column:1/-1}
 }
+@media (max-width:900px){
+  .way{grid-template-columns:minmax(0,1fr);gap:14px}
+  .name{padding:12px 0}
+  .abt{padding:12px 4px}
+  .tlink{padding-top:12px;padding-bottom:6px}
+  .foot .mini{padding-top:12px;padding-bottom:12px}
+  .foot-a{display:inline-block;padding-top:7px;padding-bottom:7px}
+  .facts span,.from,.ver{font-size:12.5px}
+}
+@media (min-width:620px) and (max-width:900px){
+  .sec,.foot{padding-left:max(20px,calc((100vw - 660px)/2));padding-right:max(20px,calc((100vw - 660px)/2))}
+  body[data-view=home] .stage{max-width:700px;margin-left:auto;margin-right:auto}
+  .abt.srv{display:inline-block}
+  .casepage .sec.first{min-height:0} 
+}
+@media (min-width:901px) and (max-width:999px){
+  .top{padding:0 18px}
+  .mini{padding:7px 6px;font-size:12px}
+  .mini i{display:none}
+  .top-end{gap:10px}
+}
+@media (min-width:901px) and (max-width:930px){
+  body[data-view=home] .stage{height:max(calc(100vh - var(--top) - var(--bar)),880px)}
+  .facts{right:auto;left:44px;top:306px;width:min(470px,calc(100% - 88px))}
+  .logos{right:auto;left:44px;top:392px;width:min(470px,calc(100% - 88px))}
+}
+.nf-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:6px 0 0}
+.nf-go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;text-decoration:none;color:var(--ink)}

@@ -2,7 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   function fit() {
-    const z = innerWidth <= 760 ? 1 : Math.max(1, Math.min(innerWidth / 1000, innerHeight / 625, 1.6));
+    const w = innerWidth / 1000, z = innerWidth <= 900 ? 1 : Math.min(1.6, Math.max(Math.min(1, w), Math.min(w, innerHeight / 625)));
     const root = document.documentElement.style, top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 60;
     root.setProperty('--z', z.toFixed(3));
     root.setProperty('--sech', ((innerHeight - top) / z).toFixed(1) + 'px');
