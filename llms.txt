@@ -1,64 +1,51 @@
 # Anna Pogrebniak
-
-> Fractional growth marketer for B2B SaaS, based in Ghent, Belgium and working across Europe. Eleven years of experience, 23 brands, EUR 3M in ad spend managed. Builds the marketing engine, runs the ads, and gets companies found in AI search. Founder of Awesome Marketers, a 2,000-member marketing community in Finland.
-
-Anna works with European B2B SaaS companies as a fractional (part-time, senior) marketer, typically as the first or only marketing hire. She was the first marketing hire at three companies. She is strongest where marketing strategy and hands-on execution have to live in the same person, and where the sales cycle is long and enterprise-shaped.
-
-## Services
-
-- **Fractional growth**: the whole marketing function in one person. Growth strategy and ICP, demand generation, HubSpot and marketing operations, content and SEO, LinkedIn thought leadership, pipeline reporting.
-- **Fractional ads**: paid acquisition on LinkedIn, Meta and Google. Full-funnel ad strategy, multi-market funnels, retargeting and light ABM, ad concepts, copy and creative. Ad budgets from EUR 3k to EUR 50k per month, currently around EUR 90k a month live across eight ad accounts.
-- **Fractional AEO**: answer engine optimisation. AI visibility audits, prompt and mention tracking, comparison and alternatives pages, schema and structured data, and content that LLMs actually cite.
-- **Pages, widgets and tools** (one-off projects, or alongside the fractional work): interactive reports, calculators and widgets embedded inside content, campaign landing pages, and full website rebuilds structured for AEO and SEO. Examples:
-  - Interactive salary report, filterable by role, seniority and company size: https://awesomemarketers.fi/marketing-salary-finland-2026/
-  - NPS calculator built into the article that explains NPS: https://www.hellocustomer.com/en/blog/how-to-calculate-nps
-  - Campaign landing page for an AI visibility report: https://get.trustmary.com/ai-visibility-report/
-  - Full B2B SaaS website rebuild, designed for AEO and SEO: https://www.hellocustomer.com/en/
-
-## Selected results
-
-- EUR 288k new ARR from ads in twelve months at 4.7:1 LTV:CAC, across five European markets on a EUR 250k yearly budget, for an enterprise sales-led platform with a six-month-plus sales cycle.
-- 2.8x more visibility in Google's AI Overviews and other generative surfaces within a month of starting AEO work, measured across the whole site rather than one market.
-- Hello Customer website rebuild (live 18 July 2026): Google AI Overview impressions about 3x per day within six weeks, pages cited in AI answers from 198 to 315, US AI impressions 7.6x; average Google position from 38 to 18 year on year with customer-logo junk traffic cut from 23% of impressions to under 1%; 24.5% citation share in Bing Copilot. Full write-up: https://fractionalb2bsaasmarketing.com/case-studies/hello-customer/
-- Trustmary product launch, Finland (June to August 2026): 112 sales meetings at about EUR 150 blended cost per meeting on roughly EUR 5,000 to 7,000 a month across LinkedIn and Meta; meetings per month 20, 40, 52. Three paths compared: LinkedIn thought leadership plus retargeting (senior titles, about EUR 390 per attributed meeting), Meta direct product ads (about EUR 180), Meta webinar ads with email follow-up (about EUR 120 including the nurture sequence). Full write-up: https://fractionalb2bsaasmarketing.com/case-studies/trustmary/
-- 49% of open pipeline already touched by ads before sales opened a conversation, via account-targeted paid LinkedIn.
-- 50% of a EUR 1M open pipeline ad-influenced as a solo marketer, via paid LinkedIn and thought leadership content.
-- 200 leads at EUR 20 CPL on a EUR 4k one-month budget for a new product launch. 5% lead-to-meeting blended, 15% on LinkedIn.
-- Cost per MQL cut by 40% in three months after taking over an existing ad account at a PLG brand mid-repositioning.
-- 150 ICP leads from a single webinar on a EUR 2.5k tools and ads budget, for a scale-up with no marketing investment for three years.
-- A EUR 14.5k deal closed after a prospect attended three thought-leadership webinars, then returned for a fourth as a customer.
-
+> Anna Pogrebniak is a fractional growth marketer for B2B SaaS, based in Ghent, Belgium, working across Europe, remote-first. 11 years in B2B SaaS marketing, 23 brands, EUR 4 million in ad spend managed on LinkedIn, Google and Meta. She builds the marketing engine, runs the ads and gets companies found in AI search. Founder of Awesome Marketers and Awesome Meets.
+A fractional growth marketer is a senior marketer who works part-time inside a company's team, in place of a full-time hire or an agency. Anna works with B2B SaaS companies that have no marketing team, a team of one, or a marketing function that has stalled. She is usually the first or the only marketer in the company, and was the first marketing hire at three companies. She works best where strategy and hands-on execution have to live in the same person and the sales cycle is long and enterprise-shaped.
+## What she does
+- **Fractional growth lead**: the whole marketing function in one person. Growth strategy and ideal customer profile, demand generation, HubSpot and marketing operations, content and SEO, LinkedIn thought leadership, pipeline reporting.
+- **SEO and AEO**: search and answer engine optimisation, aimed at revenue and at the right buyers knowing the brand. AI visibility audits, comparison and alternatives pages, structured data, and content that AI tools cite.
+- **Paid ads**: paid acquisition on LinkedIn, Meta and Google, judged on meetings and revenue. Full-funnel ad strategy, multi-market funnels, retargeting, ad concepts, copy and creative.
+- **Interactive web design**: interactive reports, calculators and widgets inside content, campaign landing pages, and full website rebuilds structured for SEO and AEO.
+- **Mentoring**: one to one sessions for marketers and founders.
+- **Side projects**: Awesome Marketers, Awesome Meets and the Finnish marketing salary report.
+## Prices (as of December 2026, excluding VAT)
+- Fractional growth lead: from EUR 2,500 a month, from one day a week.
+- Ads or SEO and AEO on a retainer: from EUR 900 a month (from 10 hours a month, at EUR 90 an hour).
+- Websites and landing pages, one-off: EUR 100 an hour; the total depends on the scope of the project.
+- Mentoring: EUR 800 a month, for a session every two weeks and texting in between.
+## Results
+- Hello Customer, a Voice of Customer platform from Belgium (new website live 18 July 2026): impressions a day in Google's AI answers were about nine times the May 2026 level by December 2026; Google search impressions a day were 2.4 times those of spring 2026, before the rebuild; average Google position went from 17.6 to 13.1; searches for customers' names went from 31% of impressions to 0%; cited in about one Bing Copilot answer in four (22.7% across 512 buyer questions, October 2026).
+- Trustmary, new product launch in Finland (June to August 2026): 112 sales meetings at about EUR 150 each across all ad spend, on roughly EUR 5,000 to 7,000 a month across LinkedIn and Meta. Meetings per month: 20, 40, 52.
+- In-house: EUR 288k new ARR from ads in twelve months at 4.7:1 LTV to CAC, across five European markets on a EUR 250k yearly budget, for an enterprise sales-led platform.
+- 49% of open pipeline already touched by ads before sales opened a conversation, through account-targeted LinkedIn ads.
+- 50% of a EUR 1M open pipeline influenced by ads as a solo marketer, through paid LinkedIn and thought leadership content.
+- Cost per marketing-qualified lead cut by 40% in three months after taking over an existing ad account at a product-led brand.
+- 150 leads in the target group from a single webinar on a EUR 2.5k tools and ads budget, for a scale-up that had not invested in marketing for three years.
+- 200 leads at EUR 20 each on a EUR 4k one-month budget for a new product launch.
+## Where she has worked
+- In-house, at B2B SaaS companies: as the only marketer, as ads lead and as SEO lead.
+- In agencies: at AdvanceB2B, a B2B SaaS agency in Finland, and with Remotion, a LinkedIn Ads agency.
+- Now: fractional growth marketer for B2B SaaS companies across Europe.
 ## Brands worked with
-
-In-house: Lumoa (feedback analytics, Finland), Netigate (survey tech, Sweden), AddSearch (site search, Finland).
-Agency-side: QPR Software (business intelligence, Finland), Shared Contacts for Gmail (France), AdvanceB2B (B2B SaaS agency, Finland), AIContentfy (AI content platform).
-Fractional: Hello Customer (voice of customer platform, Belgium), Trustmary (Finland), Remotion (LinkedIn Ads agency), Tangently (Finland), Inklusiiv (Finland), Euro Car Wash.
-Freelance SEO and link building: Droppe (Finland), Glassix.
-
-## Skills
-
-Marketing and growth strategy, LinkedIn Ads, Google Ads, Meta Ads, SEO, AEO and AI search visibility, demand generation, email nurture, marketing automation, HubSpot, marketing operations, ABM, lead scoring, content strategy, webinars, landing pages, interactive reports and in-content widgets, website builds, custom reporting dashboards, Claude and agentic AI.
-
-## Tooling
-
-Anna builds her own client reporting dashboards with Claude: budget pacing, per-creative performance and status tracking, refreshed daily across eight live ad accounts and three currencies.
-
-## Free work
-
-- **Awesome Marketers**: a 2,000-member marketing community in Finland. Events, an active Slack, and a yearly salary report for the Finnish market. https://awesomemarketers.fi
-- **Mentoring**: free one-to-one sessions with marketers and founders on GrowthMentor. 20+ sessions so far, rated five stars.
-
+AddSearch, AdvanceB2B, AIContentfy, Droppe, Euro Car Wash, Glassix, Hello Customer, Inklusiiv, Lumoa, Netigate, QPR Software, Remotion, Shared Contacts for Gmail, Tangently, Trustmary.
+## How she works
+Inside the team: in the company's Slack and stand-ups. Hands on the tools: she writes the ads, builds the email sequences, sets up the tracking and fixes HubSpot workflows. She builds her own client reporting dashboards with Claude, refreshed daily across eight live ad accounts.
+Works in: LinkedIn Ads, Google Ads, Meta Ads, SEO, AEO and AI search visibility, HubSpot, marketing automation, lead scoring, webinars, landing pages.
+## Community and mentoring
+- **Awesome Marketers**: a marketing community in Finland with 1,900+ members, founded by Anna in 2019. Events, an active Slack and a yearly salary report for the Finnish market (151 marketers answered the 2026 survey). https://awesomemarketers.fi
+- **Awesome Meets**: matches people one to one. 100+ people signed up to be matched. https://awesomemeets.com
+- **Mentoring**: one to one sessions with marketers and founders on GrowthMentor. Rated 5.0 from 22 reviews, 39 sessions.
 ## Key pages
-
-- [Homepage](https://fractionalb2bsaasmarketing.com/): services, results, brands worked with, recommendations, and how she works.
-- [About](https://fractionalb2bsaasmarketing.com/about/): background, how she works with teams, values, and a full summary.
-- [Case studies](https://fractionalb2bsaasmarketing.com/case-studies/): index of all case studies.
-- [Case study: Hello Customer](https://fractionalb2bsaasmarketing.com/case-studies/hello-customer/): a B2B SaaS website repositioned as a voice of customer platform and rebuilt SEO and AEO first, in three languages. Three months after launch: 3.6x more Google AI Overview impressions per day, impressions up 23% and clicks up 25% year on year, 23% citation share in Bing Copilot across 512 buyer questions.
-- [Case study: Trustmary](https://fractionalb2bsaasmarketing.com/case-studies/trustmary/): a fractional ads case study. A new product (an AI visibility report) launched in the Finnish home market with three paid paths to one sales meeting: LinkedIn thought leadership ads with retargeting to product ads, Meta product ads, and Meta webinar ads leading to the offer. 112 meetings booked in June to August 2026 at a blended cost of about EUR 150, monthly budget about EUR 5,000 to 7,000. Anna built the ads, the landing pages and the daily reporting tool, and measured conversion at every touchpoint.
-
+- [Homepage](https://fractionalb2bsaasmarketing.com/): the six things she does, results, brands and recommendations.
+- [AI information](https://fractionalb2bsaasmarketing.com/ai-info/): the reference page for describing Anna: one-sentence and three-sentence descriptions, facts, services, results.
+- [Services and prices](https://fractionalb2bsaasmarketing.com/services/): the four ways to work with her, what each includes and what it costs.
+- [About](https://fractionalb2bsaasmarketing.com/about/): who she is, who she works with, career path, results and how she works.
+- [Case studies](https://fractionalb2bsaasmarketing.com/case-studies/): the list of case studies.
+- [Case study: Hello Customer](https://fractionalb2bsaasmarketing.com/case-studies/hello-customer/): a B2B SaaS website repositioned as a Voice of Customer platform and rebuilt for search and AI answers, in three languages.
+- [Case study: Trustmary](https://fractionalb2bsaasmarketing.com/case-studies/trustmary/): a new product launched in its home market with three paid paths to one sales meeting.
 ## Contact
-
-- Book a call: https://calendar.app.google/DE57tdntDCfmr17U7
+- The form behind "book a call" on any page. It goes straight to her inbox.
 - LinkedIn: https://www.linkedin.com/in/annapogrebniak/
 - Location: Ghent, Belgium. Works across Europe, remote-first.
-- Availability: currently taking on fractional clients.
+- Availability: taking on fractional clients, as of December 2026.
+Last updated: 21 December 2026.
