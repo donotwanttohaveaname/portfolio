@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../foot.css">
 <style>
 .sp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:var(--sech,calc((100svh - var(--top))/var(--z,1)));border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr;gap:0!important;padding:0!important;margin:0!important;min-height:var(--sech,calc((100svh - var(--top))/var(--z,1)));border-bottom:3px solid var(--ink)}
 .sp-half{padding:22px 40px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .sp-all{background:var(--teal);border-right:3px solid var(--ink)}
 .sp-half h2{margin:0;font:800 40px/.96 var(--display);letter-spacing:-.05em}
@@ -37,7 +37,9 @@
 .sp-pick p{display:none;margin:7px 0 0 28px;font-size:12.5px;line-height:1.4}
 .sp-pick [aria-expanded=true]+p{display:block}
 .sp-pick p a{font:800 13px/1 var(--display);color:var(--ink);text-decoration:none;border-bottom:2.5px solid var(--ink);white-space:nowrap}
-.sp-pick p a:hover{border-bottom-color:var(--pink)}
+.sp-pick p a{transition:border-color .16s var(--ease)}
+.sp-pick p a span{display:inline-block;transition:transform .2s var(--ease)}
+.sp-pick p a:hover span{transform:translateX(4px)}
 .sp-agl{margin:2px 0 0;display:grid;gap:3px;font-size:13.5px;line-height:1.38}
 .sp-agl b{display:flex;align-items:center;gap:9px;font:800 18px/1.05 var(--display);letter-spacing:-.035em}
 .sp-agl i{display:inline-flex;gap:3px;flex:none}
@@ -48,6 +50,15 @@
 .sp-price b{font:800 36px/1 var(--display);letter-spacing:-.05em}
 .sp-go{flex:none;background:var(--white);border:2.5px solid var(--ink);border-radius:999px;padding:9px 16px 10px;font:800 14.5px/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .sp-go:hover{background:var(--ink);color:var(--white)}
+/* the left list ticks itself box by box and the price counts up */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes spfill{from{background:var(--white);scale:.7}60%{scale:1.18}to{scale:1}}
+  @keyframes sptick{from{opacity:0}to{opacity:1}}
+  .sp.mo .sp-ticks:not(.in) .sp-box{background:var(--white)}
+  .sp.mo .sp-ticks:not(.in) .sp-box::before{opacity:0}
+  .sp.mo .sp-ticks.in .sp-box{animation:spfill .4s var(--ease) backwards;animation-delay:calc(var(--i,0)*200ms + 300ms)}
+  .sp.mo .sp-ticks.in .sp-box::before{animation:sptick .25s var(--ease) backwards;animation-delay:calc(var(--i,0)*200ms + 420ms)}
+}
 @media (max-width:900px){
   .sp{grid-template-columns:minmax(0,1fr);min-height:0}
   .sp-half{padding:26px 20px 28px}
@@ -143,7 +154,7 @@
       <a class="foot-a" href="../ai-info/">AI information</a>
     </nav>
   </div>
-  <div class="foot-end"><span>© 2026 Anna Pogrebniak</span><!-- version: anna pogrebniak · services and prices page · v0.7 · 2026-12-22 --></div>
+  <div class="foot-end"><span>© 2026 Anna Pogrebniak</span><!-- version: anna pogrebniak · services and prices page · v0.10 · 2026-12-22 --></div>
 </footer>
 
 <script src="../shared.js"></script>
@@ -155,6 +166,19 @@ document.querySelectorAll('.sp-pick button').forEach(b => b.addEventListener('cl
   document.querySelectorAll('.sp-pick button').forEach(x => x.setAttribute('aria-expanded', 'false'));
   b.setAttribute('aria-expanded', String(!open));
 }));
+// moving parts: the seven boxes tick one after another (again every 12 seconds), and the price counts up once
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const sp = document.querySelector('.sp'), list = document.querySelector('.sp-ticks'), price = document.querySelector('.sp-price b');
+  sp.classList.add('mo');
+  [...list.children].forEach((li, i) => li.style.setProperty('--i', i));
+  const play = () => { list.classList.remove('in'); void list.offsetWidth; list.classList.add('in'); };
+  play(); setInterval(() => { const r = list.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) play(); }, 12000);
+  const end = 2500, t0 = performance.now() + 500;
+  const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / 1400)), v = Math.round(end * (1 - Math.pow(1 - k, 3)) / 50) * 50;
+    price.textContent = '€' + v.toLocaleString('en-GB'); if (k < 1) requestAnimationFrame(step); };
+  // a tab opened in the background gets the finished price at once
+  if (!document.hidden) { price.textContent = '€0'; requestAnimationFrame(step); }
+}
 </script>
 </body>
 </html>

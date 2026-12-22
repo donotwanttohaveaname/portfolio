@@ -450,7 +450,6 @@ a.glink:hover{transform:translateY(-4px)}
 .gcheck i{flex:none;width:22px;height:22px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
 .gcheck i::before{content:"\2713";color:var(--white);font:700 13px/1 var(--body)}
 .gcheck a{color:var(--ink);text-decoration:none;border-bottom:2.5px solid var(--ink)}
-.gcheck a:hover{border-bottom-color:var(--pink)}
 .gline{margin:0;padding:0 0 0 26px;list-style:none;display:grid;gap:15px;border-left:4px solid var(--ink)}
 .gline li{position:relative;display:grid;gap:2px}
 .gline li::before{content:"";position:absolute;left:-38px;top:1px;width:17px;height:17px;border-radius:50%;background:var(--pink);border:3px solid var(--ink)}
@@ -487,3 +486,30 @@ a.garch:hover b{transform:rotate(0) scale(1.06)}
 .gm:last-child{grid-column:1/-1}
 a.gm:hover{transform:rotate(0) translateY(-4px)}
 @media (max-width:900px){.gm{min-height:56px;font-size:18px}}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  html.mo .take:not(.in),html.mo .qcard:not(.in){opacity:0}
+  html.mo .take.in,html.mo .qcard.in{animation:rise .55s var(--ease) backwards;animation-delay:calc(var(--i,0)*80ms)}
+  @keyframes boxfill{from{background:var(--white);box-shadow:inset 0 0 0 2.5px var(--ink);scale:.7}60%{scale:1.18}to{scale:1}}
+  @keyframes tickpop{from{opacity:0}to{opacity:1}}
+  html.mo .gcheck:not(.in) i{background:var(--white);box-shadow:inset 0 0 0 2.5px var(--ink)}
+  html.mo .gcheck:not(.in) i::before{opacity:0}
+  html.mo .gcheck.in i{animation:boxfill .4s var(--ease) backwards;animation-delay:calc(var(--i,0)*230ms + 250ms)}
+  html.mo .gcheck.in i::before{animation:tickpop .25s var(--ease) backwards;animation-delay:calc(var(--i,0)*230ms + 380ms)}
+  @keyframes nod{0%,100%{rotate:0deg}35%{rotate:-2.5deg}70%{rotate:1.2deg}}
+  html.mo .gcheck.in{animation:nod .7s var(--ease) 2.2s}
+  @keyframes orbit{to{rotate:1turn}}
+  @keyframes step{0%,100%{scale:1}4%{scale:1.55}9%{scale:1}}
+  .ag-crew i{animation:orbit 28s linear infinite,step 12s var(--ease) infinite}
+  .ag-crew i:nth-of-type(1){transform-origin:62px 46px;animation-delay:0s,0s}
+  .ag-crew i:nth-of-type(2){transform-origin:12px 66px;animation-delay:0s,2s}
+  .ag-crew i:nth-of-type(3){transform-origin:-40px 42px;animation-delay:0s,4s}
+  .ag-crew i:nth-of-type(4){transform-origin:-46px -16px;animation-delay:0s,6s}
+  .ag-crew i:nth-of-type(5){transform-origin:14px -44px;animation-delay:0s,8s}
+  .ag-crew i:nth-of-type(6){transform-origin:68px -18px;animation-delay:0s,10s}
+}
+.tlink,button.tlink,.gmore,.gcheck a{border-bottom:2.5px solid var(--ink);padding-bottom:2px;text-decoration:none;color:var(--ink);transition:border-color .16s var(--ease)}
+.tlink span[aria-hidden],.gmore span[aria-hidden],.gcheck a span[aria-hidden],.g7 a span[aria-hidden]{display:inline-block;transition:transform .2s var(--ease)}
+.tlink:hover span[aria-hidden],a.glink:hover .gmore span[aria-hidden],.gcheck a:hover span[aria-hidden],.g7 a:hover span[aria-hidden]{transform:translateX(4px)}
+.rv span.face{width:12px;height:12px;font-size:0}
+mark.hl{background:var(--hue);color:var(--ink);padding:.04em .18em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}

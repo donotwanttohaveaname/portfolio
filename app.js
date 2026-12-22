@@ -36,6 +36,7 @@ function placeBrand() {
   document.body.classList.toggle('mid', mid);
   document.querySelectorAll('.door.alt').forEach(d => d.classList.remove('alt'));
   if (!document.querySelector('.door:hover, .door.show')) shelfTopAtRest = measureShelfTop();
+  if (mid && shelfTopAtRest !== null && isFinite(shelfTopAtRest)) brand.style.top = Math.round((document.querySelector('.top').getBoundingClientRect().bottom + shelfTopAtRest) / 2) + 'px';
   if (!mid) { brand.classList.remove('on'); return; }
   const w = Math.min(460, Math.floor(half * 2));
   brand.style.setProperty('--cw', w + 'px');
@@ -74,7 +75,7 @@ let shelfTopAtRest = null;
 function shelfTop() { return shelfTopAtRest !== null ? shelfTopAtRest : measureShelfTop(); }
 function measureShelfTop() {
   let t = Infinity;
-  document.querySelectorAll('.shelf .door > :not(.pop), .shelf .door > :not(.pop) *').forEach(e => { const r = e.getBoundingClientRect(); if (r.height) t = Math.min(t, r.top); });
+  document.querySelectorAll('.shelf .door > :not(.pop), .shelf .door > :not(.pop) *, .shelf .sign .board').forEach(e => { if (getComputedStyle(e).visibility === 'hidden') return; const r = e.getBoundingClientRect(); if (r.height) t = Math.min(t, r.top); });
   return t;
 }
 function doorCard(door, on) { door.classList.toggle('show', on); if (on) keepBelowHeader(door); }
@@ -153,4 +154,12 @@ placeBrand();
     b.addEventListener('mouseleave', () => pick(held));
     b.addEventListener('click', () => { held = held === b.dataset.pick ? '' : b.dataset.pick; pick(held); });
   });
+})();
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('mo');
+  document.querySelectorAll('.grid, .gcheck').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); if (!e.target.matches('.gcheck')) seen.unobserve(e.target); } else if (e.target.matches('.gcheck')) e.target.classList.remove('in'); }), { threshold: .25 });
+  document.querySelectorAll('.take, .qcard, .gcheck').forEach(el => seen.observe(el));
+  setInterval(() => document.querySelectorAll('.gcheck.in').forEach(g => { const r = g.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; g.classList.remove('in'); void g.offsetWidth; g.classList.add('in'); }), 12000);
 })();

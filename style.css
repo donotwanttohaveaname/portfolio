@@ -220,3 +220,13 @@ body[data-pick=all] .b-part,body[data-pick=part] .b-all{background:var(--white)}
   body[data-concept=signpost] .door[data-door=mentoring],body[data-concept=signpost] .door[data-door=side]{display:block;position:absolute;right:30px;bottom:56px;visibility:hidden;pointer-events:none}
   body[data-concept=signpost] .door[data-door=mentoring].show .pop,body[data-concept=signpost] .door[data-door=side].show .pop{visibility:visible;pointer-events:auto}
 }
+.top{border-bottom:3px solid var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes tickonce{from{scale:.3;opacity:.25}60%{scale:1.2;opacity:1}to{scale:1;opacity:1}}
+  .door:hover .w-list b::before,.door:focus-within .w-list b::before,.door.hit .w-list b::before{animation:tickonce .45s var(--ease) backwards}
+  .door .w-list b:nth-child(2)::before{animation-delay:.12s}.door .w-list b:nth-child(3)::before{animation-delay:.24s}.door .w-list b:nth-child(4)::before{animation-delay:.36s}
+  @keyframes swing{0%,62%,100%{rotate:0deg}70%{rotate:3deg}79%{rotate:-2.2deg}88%{rotate:1.2deg}}
+  .board{animation:swing 7s ease-in-out infinite;transform-origin:50% 0}
+  .board.b-part{animation-delay:3.2s}
+  .board:hover{animation:none}
+}
