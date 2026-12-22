@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../foot.css">
 <style>
 .sp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr;gap:0!important;padding:0!important;margin:0!important;min-height:var(--sech,calc((100svh - var(--top))/var(--z,1)));border-bottom:3px solid var(--ink)}
+.sp{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr;gap:0!important;padding:0!important;margin:0!important;min-height:var(--sech,calc((100svh - var(--top))/var(--z,1)));border-bottom:3px solid var(--ink)}
 .sp-half{padding:26px 44px 24px;display:flex;flex-direction:column;gap:9px;min-width:0}
 .sp-all{background:var(--teal);border-right:3px solid var(--ink)}
 .sp-half h2{margin:0;font:800 40px/.96 var(--display);letter-spacing:-.05em}
@@ -46,7 +46,9 @@
 .sp-agl b{display:flex;align-items:center;gap:9px;font:800 17px/1.05 var(--display);letter-spacing:-.035em}
 .sp-agl i{display:inline-flex;gap:3px;flex:none}
 .sp-agl u{width:13px;height:13px;border-radius:4px;border:2.5px solid var(--ink);background:var(--hue);display:block}
-.sp-end{margin-top:auto;min-height:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sp-end{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.sp-book{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2}
+.sp-book .pill{box-shadow:0 0 0 3px var(--ink)}
 .sp-end small{display:block;font-size:13px;margin-top:3px;white-space:nowrap}
 .sp-price{font:700 14px/1.1 var(--display);letter-spacing:-.01em;white-space:nowrap}
 .sp-price b{font:800 36px/1 var(--display);letter-spacing:-.05em}
@@ -70,7 +72,9 @@
   .sp-all{border-right:0;border-bottom:3px solid var(--ink)}
   .sp-half h2{font-size:32px}
   .sp-ticks{grid-template-columns:minmax(0,1fr)}
-  .sp-end{flex-wrap:wrap;margin-top:8px}
+  .sp-end{margin-top:8px}
+  .sp-book{position:static;transform:none;padding:0 20px 30px;background:var(--white)}
+  .sp-book .pill{box-shadow:none}
   .sp-pick button{font-size:16.5px;flex-wrap:wrap}
 }
 </style>
@@ -118,8 +122,8 @@
       <p class="sp-then">then i do one thing.</p>
       <p class="sp-for">For B2B SaaS marketing teams with more channels than hands. Tick the one your team has no hands for and I run it end to end.</p>
       <div class="sp-card sp-pick"><div class="sp-rw"><button type="button" aria-expanded="false"><span class="sp-box"></span><i style="--hue:var(--cyan)"></i>paid ads<span class="sp-pr">from <b>€900</b> a month</span></button><p>The funnel first, weekly ad tests, the landing page, a daily dashboard. From 10 hours a month, at €90 an hour. <a href="../#ads">see the ads work <span aria-hidden="true">&rarr;</span></a></p></div><div class="sp-rw"><button type="button" aria-expanded="false"><span class="sp-box"></span><i style="--hue:var(--green)"></i>seo + ai visibility<span class="sp-pr">from <b>€900</b> a month</span></button><p>AI visibility audit, prompt and mention tracking, comparison pages, schema, content LLMs cite. From 10 hours a month, at €90 an hour. <a href="../#search">see the search work <span aria-hidden="true">&rarr;</span></a></p></div><div class="sp-rw"><button type="button" aria-expanded="false"><span class="sp-box"></span><i style="--hue:var(--orange)"></i>a website or landing page<span class="sp-pr"><b>€100</b> an hour</span></button><p>Landing pages for ads, reports and calculators, full website rebuilds. The total depends on the scope of the project. <a href="../#web">see what I built <span aria-hidden="true">&rarr;</span></a></p></div></div>
-      <div class="sp-end"><button type="button" class="pill primary" data-ask=""><img src="../assets/anna.jpg" alt="" width="34" height="34">book a call with me</button></div>
     </div>
+    <div class="sp-book"><button type="button" class="pill primary" data-ask=""><img src="../assets/anna.jpg" alt="" width="34" height="34">book a call with me</button></div>
   </section>
 
   <section class="sec tint" id="fits">
@@ -159,7 +163,7 @@
       <a class="foot-a" href="../ai-info/">AI information</a>
     </nav>
   </div>
-  <div class="foot-end"><span>© 2026 Anna Pogrebniak</span><!-- version: anna pogrebniak · services and prices page · v0.11 · 2026-12-22 --></div>
+  <div class="foot-end"><span>© 2026 Anna Pogrebniak</span><!-- version: anna pogrebniak · services and prices page · v0.12 · 2026-12-22 --></div>
 </footer>
 
 <script src="../shared.js"></script>
