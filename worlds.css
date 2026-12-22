@@ -513,3 +513,6 @@ a.gm:hover{transform:rotate(0) translateY(-4px)}
 .tlink:hover span[aria-hidden],a.glink:hover .gmore span[aria-hidden],.gcheck a:hover span[aria-hidden],.g7 a:hover span[aria-hidden]{transform:translateX(4px)}
 .rv span.face{width:12px;height:12px;font-size:0}
 mark.hl{background:var(--hue);color:var(--ink);padding:.04em .18em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.world h2.wh{margin:0;font:800 38px/.98 var(--display);letter-spacing:-.05em}
+.gwin .wtext h2.wh,.gdoors .wtext h2.wh{font-size:46px;line-height:.96}
+@media (max-width:900px){.world h2.wh{font-size:32px}.gwin .wtext h2.wh,.gdoors .wtext h2.wh{font-size:34px}}
