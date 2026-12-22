@@ -18,19 +18,21 @@
 <style>
 .sp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr;gap:0!important;padding:0!important;margin:0!important;min-height:var(--sech,calc((100svh - var(--top))/var(--z,1)));border-bottom:3px solid var(--ink)}
-.sp-half{padding:22px 40px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sp-half{padding:26px 44px 24px;display:flex;flex-direction:column;gap:9px;min-width:0}
 .sp-all{background:var(--teal);border-right:3px solid var(--ink)}
 .sp-half h2{margin:0;font:800 40px/.96 var(--display);letter-spacing:-.05em}
 .sp-then{margin:0;font:800 21px/1.05 var(--display);letter-spacing:-.035em}
-.sp-for{margin:0;font-size:14px;line-height:1.42;max-width:31em}
-.sp-card{background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:13px 16px 14px;margin-top:2px}
-.sp-ticks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
+.sp-for{margin:0;font-size:14px;line-height:1.42;max-width:31em;min-height:calc(14px*1.42*3)}
+.sp-card{border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:13px 0 14px;margin-top:6px}
+.sp-all .sp-card{border-bottom:0;padding-bottom:12px}
+.sp-ticks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:11px 18px}
+.sp-ticks li:last-child:nth-child(odd){grid-column:1/-1}
 .sp-ticks li,.sp-pick button{display:flex;align-items:center;gap:9px;font:800 15.5px/1.1 var(--display);letter-spacing:-.03em;color:var(--ink)}
 .sp-box{flex:none;width:19px;height:19px;border-radius:6px;border:2.5px solid var(--ink);background:var(--white);display:grid;place-items:center;font:700 12px/1 var(--body);color:var(--white)}
 .sp-ticks .sp-box,.sp-pick [aria-expanded=true] .sp-box{background:var(--ink)}
 .sp-ticks .sp-box::before,.sp-pick [aria-expanded=true] .sp-box::before{content:"\2713"}
-.sp-rw+.sp-rw{border-top:2.5px solid var(--ink);margin-top:9px;padding-top:9px}
-.sp-pick button{width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left;font-size:18px}
+.sp-rw+.sp-rw{border-top:1.5px solid var(--ink);margin-top:11px;padding-top:11px}
+.sp-pick button{width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left;font-size:17px}
 .sp-pick button i{width:12px;height:12px;border-radius:3px;background:var(--hue);flex:none}
 .sp-pr{margin-left:auto;font:700 13.5px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
 .sp-pr b{font:800 21px/1 var(--display);letter-spacing:-.045em}
@@ -40,17 +42,18 @@
 .sp-pick p a{transition:border-color .16s var(--ease)}
 .sp-pick p a span{display:inline-block;transition:transform .2s var(--ease)}
 .sp-pick p a:hover span{transform:translateX(4px)}
-.sp-agl{margin:2px 0 0;display:grid;gap:3px;font-size:13.5px;line-height:1.38}
-.sp-agl b{display:flex;align-items:center;gap:9px;font:800 18px/1.05 var(--display);letter-spacing:-.035em}
+.sp-agl{margin:0;padding:12px 0 13px;border-top:1.5px solid var(--ink);border-bottom:3px solid var(--ink);display:grid;gap:3px;font-size:13.5px;line-height:1.38}
+.sp-agl b{display:flex;align-items:center;gap:9px;font:800 17px/1.05 var(--display);letter-spacing:-.035em}
 .sp-agl i{display:inline-flex;gap:3px;flex:none}
 .sp-agl u{width:13px;height:13px;border-radius:4px;border:2.5px solid var(--ink);background:var(--hue);display:block}
-.sp-end{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sp-end{margin-top:auto;min-height:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .sp-end small{display:block;font-size:13px;margin-top:3px;white-space:nowrap}
 .sp-price{font:700 14px/1.1 var(--display);letter-spacing:-.01em;white-space:nowrap}
 .sp-price b{font:800 36px/1 var(--display);letter-spacing:-.05em}
-.sp-go{flex:none;background:var(--white);border:2.5px solid var(--ink);border-radius:999px;padding:9px 16px 10px;font:800 14.5px/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.sp-go:hover{background:var(--ink);color:var(--white)}
-/* the left list ticks itself box by box and the price counts up */
+.sp-go{flex:none;border-bottom:2.5px solid var(--ink);padding-bottom:3px;margin-bottom:4px;font:800 15px/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.sp-go span{display:inline-block;transition:transform .2s var(--ease)}
+.sp-go:hover span{transform:translateX(4px)}
+/* the left list ticks itself box by box */
 @media (prefers-reduced-motion:no-preference){
   @keyframes spfill{from{background:var(--white);scale:.7}60%{scale:1.18}to{scale:1}}
   @keyframes sptick{from{opacity:0}to{opacity:1}}
@@ -62,6 +65,8 @@
 @media (max-width:900px){
   .sp{grid-template-columns:minmax(0,1fr);min-height:0}
   .sp-half{padding:26px 20px 28px}
+  .sp-for{min-height:0}
+  .sp-ticks li:last-child:nth-child(odd){grid-column:auto}
   .sp-all{border-right:0;border-bottom:3px solid var(--ink)}
   .sp-half h2{font-size:32px}
   .sp-ticks{grid-template-columns:minmax(0,1fr)}
@@ -154,7 +159,7 @@
       <a class="foot-a" href="../ai-info/">AI information</a>
     </nav>
   </div>
-  <div class="foot-end"><span>© 2026 Anna Pogrebniak</span><!-- version: anna pogrebniak · services and prices page · v0.10 · 2026-12-22 --></div>
+  <div class="foot-end"><span>© 2026 Anna Pogrebniak</span><!-- version: anna pogrebniak · services and prices page · v0.11 · 2026-12-22 --></div>
 </footer>
 
 <script src="../shared.js"></script>
@@ -166,18 +171,13 @@ document.querySelectorAll('.sp-pick button').forEach(b => b.addEventListener('cl
   document.querySelectorAll('.sp-pick button').forEach(x => x.setAttribute('aria-expanded', 'false'));
   b.setAttribute('aria-expanded', String(!open));
 }));
-// moving parts: the seven boxes tick one after another (again every 12 seconds), and the price counts up once
+// moving parts: the seven boxes tick one after another (again every 12 seconds)
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const sp = document.querySelector('.sp'), list = document.querySelector('.sp-ticks'), price = document.querySelector('.sp-price b');
+  const sp = document.querySelector('.sp'), list = document.querySelector('.sp-ticks');
   sp.classList.add('mo');
   [...list.children].forEach((li, i) => li.style.setProperty('--i', i));
   const play = () => { list.classList.remove('in'); void list.offsetWidth; list.classList.add('in'); };
   play(); setInterval(() => { const r = list.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) play(); }, 12000);
-  const end = 2500, t0 = performance.now() + 500;
-  const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / 1400)), v = Math.round(end * (1 - Math.pow(1 - k, 3)) / 50) * 50;
-    price.textContent = '€' + v.toLocaleString('en-GB'); if (k < 1) requestAnimationFrame(step); };
-  // a tab opened in the background gets the finished price at once
-  if (!document.hidden) { price.textContent = '€0'; requestAnimationFrame(step); }
 }
 </script>
 </body>
