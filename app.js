@@ -34,6 +34,7 @@ function placeBrand() {
   const half = Math.min(innerWidth / 2 - (a.right + 20), (b.left - 20) - innerWidth / 2);
   const mid = innerWidth > 900 && half * 2 >= 330;
   document.body.classList.toggle('mid', mid);
+  document.querySelectorAll('.door.alt').forEach(d => d.classList.remove('alt'));
   if (!mid) { brand.classList.remove('on'); return; }
   const w = Math.min(460, Math.floor(half * 2));
   brand.style.setProperty('--cw', w + 'px');
@@ -50,22 +51,52 @@ function showBrand(lg) {
   if (logo) { const chip = document.createElement('span'); chip.className = 'plogo'; const copy = logo.cloneNode(); copy.alt = ''; chip.appendChild(copy); head.appendChild(chip); }
   brand.prepend(head);
   brand.style.setProperty('--acc', getComputedStyle(lg).getPropertyValue('--acc'));
+  if (lg.matches('.door') && brand.getBoundingClientRect().bottom - 8 > shelfTop() - 14) {
+    brand.classList.remove('on'); lg.classList.remove('cur'); curLg = null;
+    lg.classList.add('alt'); doorCard(lg, true);
+    return;
+  }
+  doorsOff();
   brand.classList.add('on');
 }
+function shelfTop() {
+  let t = Infinity;
+  document.querySelectorAll('.shelf .door > :not(.pop), .shelf .door > :not(.pop) *').forEach(e => { const r = e.getBoundingClientRect(); if (r.height) t = Math.min(t, r.top); });
+  return t;
+}
+function doorCard(door, on) { door.classList.toggle('show', on); if (on) keepBelowHeader(door); }
+function keepBelowHeader(door) {
+  const pop = door.querySelector('.pop'); if (!pop) return;
+  door.style.setProperty('--drop', '0px');
+  const limit = document.querySelector('.top').getBoundingClientRect().bottom + 10;
+  const over = limit - pop.getBoundingClientRect().top + (door.matches(':hover, .show') ? 0 : -8);
+  if (over > 0) door.style.setProperty('--drop', Math.ceil(over) + 'px');
+}
+function doorsOff() { document.querySelectorAll('.door.show').forEach(d => d.classList.remove('show')); }
 function hideBrandSoon(ms) {
   clearTimeout(showT); clearTimeout(hideT);
-  hideT = setTimeout(() => { brand.classList.remove('on'); if (curLg) curLg.classList.remove('cur'); curLg = null; }, ms);
+  hideT = setTimeout(() => { brand.classList.remove('on'); if (curLg) curLg.classList.remove('cur'); curLg = null; doorsOff(); }, ms);
 }
 document.querySelectorAll('.top .minis .mini').forEach(a => {
   const door = document.querySelector('.door[data-door="' + (a.getAttribute('href') || '').split('#')[1] + '"]');
   if (!door) return;
-  const onHome = () => document.body.dataset.view === 'home' && document.body.classList.contains('mid');
-  a.addEventListener('pointerenter', () => { if (!onHome()) return; clearTimeout(showT); showBrand(door); });
-  a.addEventListener('pointerleave', () => clearTimeout(showT));
-  a.addEventListener('focus', () => { if (onHome()) showBrand(door); });
+  const onHome = () => document.body.dataset.view === 'home';
+  let offT = 0;
+  const open = () => {
+    if (!onHome()) return;
+    clearTimeout(showT); clearTimeout(offT); doorsOff();
+    if (document.body.classList.contains('mid')) showBrand(door); else doorCard(door, true);
+  };
+  const close = () => { clearTimeout(offT); offT = setTimeout(() => { if (!door.matches(':hover')) doorCard(door, false); }, 300); };
+  a.addEventListener('pointerenter', open);
+  a.addEventListener('pointerleave', () => { clearTimeout(showT); close(); });
+  a.addEventListener('focus', open);
+  a.addEventListener('blur', close);
+  door.addEventListener('pointerleave', () => { if (door.classList.contains('show')) close(); });
 });
 document.querySelectorAll('.door').forEach(door => {
-  door.addEventListener('pointerenter', () => { if (!document.body.classList.contains('mid')) return; clearTimeout(showT); showBrand(door); });
+  door.addEventListener('pointerenter', () => keepBelowHeader(door));
+  door.addEventListener('pointerenter', () => { if (!document.body.classList.contains('mid') || door.classList.contains('alt')) return; clearTimeout(showT); showBrand(door); });
   door.addEventListener('pointerleave', () => clearTimeout(showT));
   door.addEventListener('focusin', () => { if (document.body.classList.contains('mid')) showBrand(door); });
 });
