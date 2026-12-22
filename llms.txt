@@ -2,7 +2,7 @@
 > Anna Pogrebniak is a fractional growth marketer for B2B SaaS, based in Ghent, Belgium, working across Europe, remote-first. 11 years in B2B SaaS marketing, 23 brands, EUR 4 million in ad spend managed on LinkedIn, Google and Meta. She builds the marketing engine, runs the ads and gets companies found in AI search. Founder of Awesome Marketers and Awesome Meets.
 A fractional growth marketer is a senior marketer who works part-time inside a company's team, in place of a full-time hire or an agency. Anna works with B2B SaaS companies that have no marketing team, a team of one, or a marketing function that has stalled. She is usually the first or the only marketer in the company, and was the first marketing hire at three companies. She works best where strategy and hands-on execution have to live in the same person and the sales cycle is long and enterprise-shaped.
 ## What she does
-- **Fractional growth lead**: the whole marketing function in one person. Growth strategy and ideal customer profile, demand generation, HubSpot and marketing operations, content and SEO, LinkedIn thought leadership, pipeline reporting.
+- **Fractional growth lead**: the whole marketing function in one person, with a team of AI agents. Growth strategy and ideal customer profile, demand generation, HubSpot and marketing operations, content and SEO, paid ads, AI visibility, web design and development.
 - **SEO and AEO**: search and answer engine optimisation, aimed at revenue and at the right buyers knowing the brand. AI visibility audits, comparison and alternatives pages, structured data, and content that AI tools cite.
 - **Paid ads**: paid acquisition on LinkedIn, Meta and Google, judged on meetings and revenue. Full-funnel ad strategy, multi-market funnels, retargeting, ad concepts, copy and creative.
 - **Interactive web design**: interactive reports, calculators and widgets inside content, campaign landing pages, and full website rebuilds structured for SEO and AEO.
@@ -18,7 +18,6 @@ A fractional growth marketer is a senior marketer who works part-time inside a c
 - Trustmary, new product launch in Finland (June to August 2026): 112 sales meetings at about EUR 150 each across all ad spend, on roughly EUR 5,000 to 7,000 a month across LinkedIn and Meta. Meetings per month: 20, 40, 52.
 - In-house: EUR 288k new ARR from ads in twelve months at 4.7:1 LTV to CAC, across five European markets on a EUR 250k yearly budget, for an enterprise sales-led platform.
 - 49% of open pipeline already touched by ads before sales opened a conversation, through account-targeted LinkedIn ads.
-- 50% of a EUR 1M open pipeline influenced by ads as a solo marketer, through paid LinkedIn and thought leadership content.
 - Cost per marketing-qualified lead cut by 40% in three months after taking over an existing ad account at a product-led brand.
 - 150 leads in the target group from a single webinar on a EUR 2.5k tools and ads budget, for a scale-up that had not invested in marketing for three years.
 - 200 leads at EUR 20 each on a EUR 4k one-month budget for a new product launch.

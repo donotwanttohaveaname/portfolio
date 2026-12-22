@@ -139,3 +139,18 @@ addEventListener('keydown', e => {
 addEventListener('resize', placeBrand);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeBrand);
 placeBrand();
+(() => {
+  const body = document.body;
+  const HIT = { all: ['growth'], part: ['ads', 'search', 'web'] };
+  let held = '';
+  function pick(p) {
+    if (p) body.dataset.pick = p; else delete body.dataset.pick;
+    const hit = HIT[p] || [];
+    document.querySelectorAll('.shelf .door').forEach(d => d.classList.toggle('hit', hit.includes(d.dataset.door)));
+  }
+  document.querySelectorAll('.board').forEach(b => {
+    b.addEventListener('mouseenter', () => pick(b.dataset.pick));
+    b.addEventListener('mouseleave', () => pick(held));
+    b.addEventListener('click', () => { held = held === b.dataset.pick ? '' : b.dataset.pick; pick(held); });
+  });
+})();
