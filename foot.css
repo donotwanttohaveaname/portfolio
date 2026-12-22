@@ -102,3 +102,9 @@ body.mid .door.alt .pop,body.mid .door.show .pop{display:block}
 .short dd a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:1px}
 .short dd a:hover{background:var(--surface)}
 .short dd a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.pnav{display:flex;gap:8px;position:absolute;top:14px;right:18px} 
+.parr{width:34px;height:34px;border-radius:999px;border:2.5px solid var(--ink);background:var(--white);color:var(--ink);font:800 17px/1 var(--display);display:grid;place-items:center;cursor:pointer;padding:0;transition:background-color .16s var(--ease),color .16s var(--ease),transform .16s var(--ease)}
+.parr:hover{background:var(--ink);color:var(--white)}
+.parr:active{transform:scale(.94)}
+.parr:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#brand{touch-action:pan-y}
