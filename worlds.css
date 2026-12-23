@@ -516,3 +516,4 @@ mark.hl{background:var(--hue);color:var(--ink);padding:.04em .18em;border-radius
 .world h2.wh{margin:0;font:800 38px/.98 var(--display);letter-spacing:-.05em}
 .gwin .wtext h2.wh,.gdoors .wtext h2.wh{font-size:46px;line-height:.96}
 @media (max-width:900px){.world h2.wh{font-size:32px}.gwin .wtext h2.wh,.gdoors .wtext h2.wh{font-size:34px}}
+.morelinks{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:flex-start}
