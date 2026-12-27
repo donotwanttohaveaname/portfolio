@@ -127,7 +127,6 @@
     const aboutUrl = new URL(abt.getAttribute('href'), location.href);
     const file = /index\.html$/.test(aboutUrl.pathname) ? 'index.html' : '';
     blogHref = new URL('../blog/' + file, aboutUrl).href;
-    const pic = new URL('../assets/anna.jpg', aboutUrl).href;
     const rec = $('.top-end a.abt.rec');
     if (rec) { recHref = new URL(rec.getAttribute('href'), location.href).href; rec.remove(); }
     const wrap = document.createElement('span');
@@ -135,9 +134,9 @@
     abt.parentNode.insertBefore(wrap, abt); wrap.appendChild(abt);
     abt.classList.add('abt-has'); abt.setAttribute('aria-haspopup', 'true'); abt.setAttribute('aria-expanded', 'false');
     wrap.insertAdjacentHTML('beforeend', '<span class="abt-pop">'
-      + '<a class="abt-item abt-me" href="' + aboutUrl.href + '"><img src="' + pic + '" alt="" width="40" height="40"><b>about anna</b></a>'
-      + (recHref ? '<a class="abt-item abt-rev" href="' + recHref + '"><span class="abt-faces" aria-hidden="true">' + ['ida-lehtinen', 'bram-de-vos', 'polina-zyaparova'].map(n => '<img src="' + new URL('../assets/recommenders/' + n + '.jpg', aboutUrl).href + '" alt="" width="24" height="24">').join('') + '</span><b>reviews</b></a>' : '')
-      + '<a class="abt-item abt-blog" href="' + blogHref + '"><span class="abt-mic" aria-hidden="true" style="background-image:url(' + new URL('../assets/anna-mic.jpg', aboutUrl).href + ')"></span><b>how i think about marketing</b><em>blog</em></a>'
+      + '<a class="abt-item abt-me" href="' + aboutUrl.href + '"><b>about anna</b></a>'
+      + (recHref ? '<a class="abt-item abt-rev" href="' + recHref + '"><b>reviews</b></a>' : '')
+      + '<a class="abt-item abt-blog" href="' + blogHref + '"><b>how i think about marketing</b><em>blog</em></a>'
       + '</span>');
     let quiet = false;
     const set = on => { wrap.classList.toggle('open', on); abt.setAttribute('aria-expanded', String(on)); };
