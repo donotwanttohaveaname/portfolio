@@ -153,7 +153,7 @@
     const links = $$('a.mini', minis).map(a => a.outerHTML.replace('class="mini"', 'class="mini mm"')).join('');
     const extra = $$('.top-end a.abt').map(a => '<a class="mm-page" href="' + a.getAttribute('href') + '">' + (a.textContent.trim() === 'about' ? 'about anna' : a.textContent.trim()) + '</a>').join('')
       + (recHref ? '<a class="mm-page" href="' + recHref + '">reviews</a>' : '')
-      + (blogHref ? '<a class="mm-page" href="' + blogHref + '">how i think about marketing</a>' : '');
+      + (blogHref ? '<a class="mm-page" href="' + blogHref + '">how i think about marketing<em>blog</em></a>' : '');
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'menu-btn';
     btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mnav');

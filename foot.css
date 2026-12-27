@@ -124,3 +124,8 @@ body.mid .door.alt .pop,body.mid .door.show .pop{display:block}
 @media (prefers-reduced-motion:reduce){.abt-pop,.abt.abt-has::before{transition:none}}
 @media (max-width:900px){.abt-menu{display:none}}
 .abt-rev:hover,.abt-rev:focus-visible{background:var(--green)}
+@media (max-width:900px){
+  .mm-pages{display:grid;gap:0}
+  .mm-page{display:flex;gap:10px;min-height:46px;border-bottom:0}
+  .mm-page em{font:800 12px/1 var(--display);font-style:normal;letter-spacing:-.01em;background:var(--pink);border-radius:6px;padding:4px 7px 5px}
+}
