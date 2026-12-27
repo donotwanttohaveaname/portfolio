@@ -222,3 +222,19 @@
 .blogpage .lp-opts button{border:2px solid var(--ink);border-radius:16px;background:var(--white);color:var(--ink);padding:11px 14px;font:700 15px/1.2 var(--body);text-align:left;cursor:pointer}
 .blogpage .lp-opts button:hover,.blogpage .lp-opts button:focus-visible{background:var(--hue)}
 .lp-step .lp-field{border:2px solid var(--ink);border-radius:16px;padding:11px 14px;color:var(--muted)}
+.at-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.blogpage .at-tabs button{border:2px solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);padding:9px 6px;font:700 14px/1.1 var(--body);cursor:pointer;white-space:nowrap}
+.blogpage .at-tabs button:hover{background:var(--surface)}
+.blogpage .at-tabs button.on{background:var(--hue)}
+.at-card{border:2px solid var(--ink);border-radius:20px;background:var(--white);padding:18px 18px 16px;min-height:236px}
+.at-pane[hidden]{display:none}
+.at-pane .at-q{margin:0 0 14px;font:800 22px/1.08 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.at-pane dl{margin:0;display:grid;gap:10px}
+.at-pane dt{display:inline-block;justify-self:start;font:700 13px/1 var(--body);background:var(--green);border-radius:6px;padding:4px 8px 5px}
+.at-pane dt:nth-of-type(2){background:var(--yellow)}
+.at-pane dd{margin:-4px 0 0;font:400 15.5px/1.45 var(--body)}
+@media (max-width:900px){
+  .at-tabs{gap:6px}
+  .blogpage .at-tabs button{font-size:13px;padding:10px 2px;min-height:44px}
+  .at-card{min-height:0}
+}
