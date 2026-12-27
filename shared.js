@@ -121,10 +121,40 @@
       btn.disabled = false; btn.textContent = 'send it to anna';
     }
   });
+  const abt = $$('.top-end a.abt').find(a => a.textContent.trim() === 'about');
+  let blogHref = '', recHref = '';
+  if (abt && !$('.abt-menu')) {
+    const aboutUrl = new URL(abt.getAttribute('href'), location.href);
+    const file = /index\.html$/.test(aboutUrl.pathname) ? 'index.html' : '';
+    blogHref = new URL('../blog/' + file, aboutUrl).href;
+    const pic = new URL('../assets/anna.jpg', aboutUrl).href;
+    const rec = $('.top-end a.abt.rec');
+    if (rec) { recHref = new URL(rec.getAttribute('href'), location.href).href; rec.remove(); }
+    const wrap = document.createElement('span');
+    wrap.className = 'abt-menu';
+    abt.parentNode.insertBefore(wrap, abt); wrap.appendChild(abt);
+    abt.classList.add('abt-has'); abt.setAttribute('aria-haspopup', 'true'); abt.setAttribute('aria-expanded', 'false');
+    wrap.insertAdjacentHTML('beforeend', '<span class="abt-pop">'
+      + '<a class="abt-item abt-me" href="' + aboutUrl.href + '"><img src="' + pic + '" alt="" width="40" height="40"><b>about anna</b></a>'
+      + (recHref ? '<a class="abt-item abt-rev" href="' + recHref + '"><span class="abt-faces" aria-hidden="true">' + ['ida-lehtinen', 'bram-de-vos', 'polina-zyaparova'].map(n => '<img src="' + new URL('../assets/recommenders/' + n + '.jpg', aboutUrl).href + '" alt="" width="24" height="24">').join('') + '</span><b>reviews</b></a>' : '')
+      + '<a class="abt-item abt-blog" href="' + blogHref + '"><span class="abt-mic" aria-hidden="true" style="background-image:url(' + new URL('../assets/anna-mic.jpg', aboutUrl).href + ')"></span><b>how i think about marketing</b><em>blog</em></a>'
+      + '</span>');
+    let quiet = false;
+    const set = on => { wrap.classList.toggle('open', on); abt.setAttribute('aria-expanded', String(on)); };
+    wrap.addEventListener('mouseenter', () => set(true));
+    wrap.addEventListener('mouseleave', () => set(false));
+    wrap.addEventListener('focusin', () => { if (!quiet) set(true); });
+    wrap.addEventListener('focusout', e => { if (!wrap.contains(e.relatedTarget)) { quiet = false; set(false); } });
+    abt.addEventListener('click', e => { if (matchMedia('(hover: none)').matches && !wrap.classList.contains('open')) { e.preventDefault(); set(true); } });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && wrap.classList.contains('open')) { quiet = true; set(false); abt.focus(); } });
+    document.addEventListener('click', e => { if (!wrap.contains(e.target)) set(false); });
+  }
   const top = $('.top'), minis = $('.top .minis');
   if (top && minis && !$('#mnav')) {
     const links = $$('a.mini', minis).map(a => a.outerHTML.replace('class="mini"', 'class="mini mm"')).join('');
-    const extra = $$('.top-end a.abt').map(a => '<a class="mm-page" href="' + a.getAttribute('href') + '">' + (a.textContent.trim() === 'about' ? 'about anna' : a.textContent.trim()) + '</a>').join('');
+    const extra = $$('.top-end a.abt').map(a => '<a class="mm-page" href="' + a.getAttribute('href') + '">' + (a.textContent.trim() === 'about' ? 'about anna' : a.textContent.trim()) + '</a>').join('')
+      + (recHref ? '<a class="mm-page" href="' + recHref + '">reviews</a>' : '')
+      + (blogHref ? '<a class="mm-page" href="' + blogHref + '">how i think about marketing</a>' : '');
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'menu-btn';
     btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mnav');

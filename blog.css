@@ -204,3 +204,9 @@
 .post-body>h3::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--hue);margin-right:10px}
 .readbar{position:fixed;left:0;right:0;top:var(--top);height:6px;background:var(--hue);transform:scaleX(0);transform-origin:0 50%;z-index:19;pointer-events:none}
 @media (max-width:700px){.post-body>h3{font-size:22px;margin-top:34px}}
+.gc-goals .rf-pgrid{grid-template-columns:minmax(0,1fr);gap:8px}
+.gc-goals .rf-pile{gap:3px;padding:9px 16px 10px}
+.gc-goals .rf-pile b{font-size:20px}
+.gc-goals .rf-pile span{font-size:13.5px}
+.gc-goals .rf-panel{min-height:150px;margin-top:10px}
+.aa-cases .rf-pile b{font-size:20px}

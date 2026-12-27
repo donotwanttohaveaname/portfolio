@@ -108,3 +108,24 @@ body.mid .door.alt .pop,body.mid .door.show .pop{display:block}
 .parr:active{transform:scale(.94)}
 .parr:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #brand{touch-action:pan-y}
+.abt-menu{position:relative;display:inline-flex;align-items:center}
+.abt-menu::after{content:"";position:absolute;left:-10px;right:-10px;top:100%;height:14px}
+.abt.abt-has{padding-right:15px}
+.abt.abt-has::before{content:"";position:absolute;right:1px;top:50%;width:6px;height:6px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-75%) rotate(45deg);transition:transform .2s var(--ease)}
+.abt-menu.open .abt.abt-has::before{transform:translateY(-25%) rotate(225deg)}
+.abt-pop{position:absolute;right:-12px;top:calc(100% + 12px);width:372px;display:grid;gap:4px;padding:8px;background:var(--white);border:2.5px solid var(--ink);border-radius:24px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .16s var(--ease),transform .16s var(--ease),visibility 0s .16s}
+.abt-menu.open .abt-pop{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.abt-item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;color:var(--ink);text-decoration:none;text-align:left}
+.abt-item b{font:800 17px/1.1 var(--display);letter-spacing:-.035em}
+.abt-item img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2.5px solid var(--pink)}
+.abt-item em{font:800 12px/1 var(--display);font-style:normal;letter-spacing:-.01em;background:var(--pink);border-radius:6px;padding:4px 7px 5px}
+.abt-me:hover,.abt-me:focus-visible{background:var(--teal)}
+.abt-blog:hover,.abt-blog:focus-visible{background:var(--yellow)}
+.abt-item:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.abt-mic{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);background-size:330% auto;background-position:50% 33%;background-repeat:no-repeat}
+.abt-faces{position:relative;width:40px;height:40px;display:block}
+.abt-faces img{position:absolute;top:8px;width:24px;height:24px;border-radius:50%;border:2px solid var(--white);object-fit:cover}
+.abt-faces img:nth-child(1){left:-3px}.abt-faces img:nth-child(2){left:8px}.abt-faces img:nth-child(3){left:19px}
+@media (prefers-reduced-motion:reduce){.abt-pop,.abt.abt-has::before{transition:none}}
+@media (max-width:900px){.abt-menu{display:none}}
+.abt-rev:hover,.abt-rev:focus-visible{background:var(--green)}
