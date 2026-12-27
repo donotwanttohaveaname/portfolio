@@ -20,7 +20,7 @@
       <div class="f"><label for="ask-email">work email</label><input id="ask-email" name="email" type="email" autocomplete="email" required></div>
       <div class="f"><label for="ask-co">company or website</label><input id="ask-co" name="company" type="text" autocomplete="organization" required></div>
       <div class="f"><label for="ask-topic">what it's about</label><select id="ask-topic" name="topic"><option value="growth">a fractional growth lead</option><option value="search">seo + aeo</option><option value="ads">paid ads</option><option value="web">a website or landing page</option><option value="mentoring">mentoring</option><option value="">something else</option></select></div>
-      <div class="f wide"><label for="ask-msg" id="ask-msg-l">what's going on?</label><textarea id="ask-msg" name="message" rows="3" minlength="50" required aria-describedby="ask-count"></textarea><span class="ask-count" id="ask-count" aria-live="polite">0 of at least 50 characters</span></div>
+      <div class="f wide"><label for="ask-msg" id="ask-msg-l">what is your current situation?</label><textarea id="ask-msg" name="message" rows="3" minlength="50" required aria-describedby="ask-count"></textarea><span class="ask-count" id="ask-count" aria-live="polite">0 of 50 characters. Two sentences is plenty.</span></div>
       <div class="f trap" aria-hidden="true"><label for="ask-web">leave this empty</label><input id="ask-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     </div>
     <p class="ask-err" id="ask-err" role="alert" hidden></p>
@@ -35,9 +35,25 @@
   const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzjn5ouWQKXZcaX3lFMdiuecdBGgDcnmZ_haCEfJBm-oPIp2Rx82mfGP0sSeZDBxjeF/exec';
   const ask = $('#ask'), askForm = $('#ask-form'), askDone = $('#ask-done'), askErr = $('#ask-err');
   const ASK_WORDS = {
-    call: ['tell me a bit first.', "A few lines, so I know who I'm talking to. Then you can pick a time.", "what's going on?"],
-    audit: ['request a free audit.', 'A few lines, so I know what to look at. Then you can pick a time.', 'what should I look at?']
+    call: ['tell me a bit first.', "A few lines, so I know who I'm talking to. Then you can pick a time.", 'what is your current situation?'],
+    audit: ['request a free audit.', "Tell me where you are today. I'll work out what to look at. Then you can pick a time.", 'what is your current situation?']
   };
+  const ASK_EG = {
+    call: {
+      growth: 'e.g. We sell planning software to logistics teams. Nobody owns marketing, and the founders still write every post.',
+      search: "e.g. We sell HR software in the Benelux. Competitors show up in Google and in ChatGPT answers, and we don't.",
+      ads: 'e.g. We spend about 5k a month on LinkedIn ads. Leads come in, but almost none book a demo.',
+      web: "e.g. Our homepage doesn't say what we do. We need a new one before the launch in March.",
+      mentoring: "e.g. I'm the only marketer at a 20-person SaaS company. I'd like a second opinion on my plan every two weeks.",
+      '': "e.g. What you sell, who buys it, and what you'd like marketing to do."
+    },
+    audit: {
+      ads: "e.g. We spend about 5k a month on LinkedIn ads. Leads come in but few book a demo, and I can't tell why.",
+      search: "e.g. We lost search traffic this year, and competitors show up in ChatGPT answers. I don't know where to start.",
+      '': "e.g. What you sell, what you run today, and what feels off about it. It's fine not to know why."
+    }
+  };
+  const askEg = () => { const set = ASK_EG[askKind], t = $('#ask-topic').value; $('#ask-msg').placeholder = set[t] || set['']; };
   let askKind = 'call';
   function openAsk(topic, kind) {
     askKind = kind === 'audit' ? 'audit' : 'call';
@@ -46,6 +62,7 @@
     askForm.hidden = false; askDone.hidden = true; askErr.hidden = true;
     const view = document.body.dataset.view;
     $('#ask-topic').value = topic || (view && view !== 'home' && view !== 'side' ? view : '');
+    askEg();
     if (ask.showModal) ask.showModal(); else ask.setAttribute('open', '');
     $('#ask-name').focus();
   }
@@ -60,10 +77,11 @@
   const askMsg = $('#ask-msg'), askCount = $('#ask-count');
   const count = () => {
     const n = askMsg.value.trim().length;
-    askCount.textContent = n >= MIN_MSG ? n + ' characters, that is enough' : n + ' of at least ' + MIN_MSG + ' characters';
+    askCount.textContent = n >= MIN_MSG ? "That's enough, thank you." : n + ' of ' + MIN_MSG + ' characters. Two sentences is plenty.';
     askCount.classList.toggle('ok', n >= MIN_MSG);
   };
   askMsg.addEventListener('input', count);
+  $('#ask-topic').addEventListener('change', askEg);
   askForm.addEventListener('reset', () => setTimeout(count));
   askForm.addEventListener('submit', async e => {
     e.preventDefault();
@@ -76,7 +94,7 @@
     });
     if (bad) {
       askErr.textContent = bad.id === 'ask-email' ? 'That email looks off. Mind checking it?'
-        : bad.id === 'ask-msg' ? 'A few more words, please: at least ' + MIN_MSG + ' characters, so I can prepare.'
+        : bad.id === 'ask-msg' ? 'One more sentence, please, so I can prepare: ' + MIN_MSG + ' characters or more.'
         : 'Name, work email and company, please.';
       askErr.hidden = false; bad.focus(); return;
     }
