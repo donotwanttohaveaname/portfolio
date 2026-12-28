@@ -133,5 +133,16 @@
     $('#m-q').textContent = t[2]; $('#m-c').textContent = t[3] + ', after a session on GrowthMentor';
   }));
   $$('.print').forEach(p => p.addEventListener('click', () => p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') !== 'true')));
+  $$('.sp-tab').forEach(b => b.addEventListener('click', () => {
+    const w = b.closest('.sp');
+    w.querySelectorAll('.sp-tab').forEach(t => { t.classList.toggle('on', t === b); t.setAttribute('aria-pressed', t === b); });
+    w.querySelectorAll('.sp-pane').forEach(p => p.classList.toggle('on', p.dataset.p === b.dataset.p));
+  }));
+  $$('.sp-rungs button').forEach(b => b.addEventListener('click', () => {
+    const w = b.closest('.sp-lad');
+    w.querySelectorAll('.sp-rungs button').forEach(t => { t.classList.toggle('on', t === b); t.setAttribute('aria-pressed', t === b); });
+    w.querySelector('.sp-big b').textContent = b.dataset.pay;
+    w.querySelector('.sp-big span').textContent = 'a month before tax. The median of ' + b.dataset.who + '.';
+  }));
   show(location.hash.slice(1));
 })();
