@@ -172,6 +172,8 @@ body.mid .door .pop{display:none}
   h1{font-size:40px}
   .lede{font-size:16px}
   .facts{position:static;width:auto;margin:22px 20px 0}
+  .facts{gap:12px}
+  .facts b{font-size:clamp(15px,5.3vw,24px)}
   .logos{position:relative;right:auto;top:auto;width:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;margin:22px 14px 0}
   .lg{position:static;height:40px}
   .lg>img{max-width:100%;height:auto!important}
